@@ -41,7 +41,8 @@ Any equivalent part works. These are just examples that match the specs above.
 | Mux board (2-pack) | https://www.amazon.com/DEVMO-CD74HC4067-Channel-Multiplexer-Breakout/dp/B07R55JMDR |
 | Resistor kit (600 pcs, 30 values incl. 100R, 1K, 4K7, 10K, 47K, 100K) | https://www.amazon.com/Resistance-Kinds-Resistor-Assortment-resistors/dp/B099W6BTCX |
 | 2N3904 (100-pack) | https://www.amazon.com/Chanzon-N-Channel-Bipolar-Junction-Transistor/dp/B083TNW1M1 |
-| ESP32-WROOM-32 USB-C (3 boards + expansion boards) | https://www.amazon.com/DWEII-Development-Bluetooth-ESP32-DevKitC-32-ESP-WROOM-32/dp/B0C5MJ6CPL |
+| ESP32-WROOM-32 USB-C (3-pack, ELEGOO) | https://www.amazon.com/clp/B0D8T53CQ5 |
+| ESP32-WROOM-32 USB-C (3-pack, AITRIP, backup) | https://www.amazon.com/clp/B0CR5Y2JVD |
 | Breadboards + M-M / M-F / F-F wires | https://www.amazon.com/Solderless-Breadboard-Boards-Flexible-Jumper/dp/B0GVD11LSS |
 
 Note: most 30-value kits have **20 kΩ but not 22 kΩ**. Use 20 kΩ for the Q1 base
