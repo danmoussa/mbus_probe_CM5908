@@ -1,0 +1,41 @@
+# Bill of materials: CM5908 M-Bus probe
+
+All resistors: 1/4 W metal film, 1 %. Every value below is a standard E12 value
+and is included in common assorted resistor kits.
+
+## Resistors
+
+| Value | Qty | Where it goes |
+|---|---|---|
+| 47 kΩ | 13 | Autoscan dividers, one per socket pin (top) |
+| 4.7 kΩ | 13 | Autoscan dividers, one per socket pin (bottom, to GND) |
+| 100 kΩ | 1 | Probe voltage sense (P → GPIO34) |
+| 22 kΩ | 1 | Receive: P → Q1 base |
+| 10 kΩ | 4 | Voltage sense to GND · Q1 base to GND · Q1 pull-up to 3V3 · Q2 base to GND |
+| 1 kΩ | 1 | Transmit: GPIO25 → Q2 base |
+| 100 Ω | 1 | Transmit: Q2 collector → P |
+| 1 kΩ (extra) | 3–5 | Series resistors for the one-pin-at-a-time changer test (Phase 2) |
+
+Total: 13 × 47k, 13 × 4.7k, 4 × 10k, 1 × 100k, 1 × 22k, 1–6 × 1k, 1 × 100Ω.
+
+**Easiest way to buy:** one assorted 1/4 W metal-film resistor kit (about 600 pieces,
+30 values, typically 20 of each value). It covers every value here, including the
+13 × 47k and 13 × 4.7k, with spares.
+
+## Other parts
+
+| Part | Qty | Notes |
+|---|---|---|
+| ESP32 DevKit (ESP32-WROOM, classic ESP32) | 1 | Classic ESP32 needed later for Bluetooth A2DP (not S3/C3) |
+| 2N3904 NPN transistor | 2 (buy 10+) | Q1 receive, Q2 transmit |
+| CD74HC4067 16-channel mux breakout | 1 | Only for 13-pin autoscan |
+| Breadboard (full size) | 1–2 | |
+| Male-male + male-female jumper wires | 1 pack | |
+
+## Later phases (not needed yet)
+
+| Part | Qty | Phase |
+|---|---|---|
+| 10 µF electrolytic or film capacitors | 4 | Audio coupling into the changer audio inputs |
+| PCM5102A I2S DAC board | 1 | Bluetooth audio out |
+| 12 V → 5 V buck converter + inline fuse holder | 1 | In-car power |

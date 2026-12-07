@@ -34,6 +34,7 @@ changer audio inputs.
 | `pulseview/alpine_mbus/` | sigrok / PulseView protocol decoder for M-Bus |
 | `tools/test_decoder.py` | Offline test of the decoder on a simulated capture |
 | `app/index.html` | Browser control panel for the probe (Chrome/Edge, USB via Web Serial) |
+| `docs/BOM.md` | Parts list: resistors, transistors, mux board, later-phase parts |
 
 ## Hardware
 
