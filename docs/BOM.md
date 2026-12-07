@@ -39,7 +39,8 @@ Any equivalent part works. These are just examples that match the specs above.
 | Part | Example listing |
 |---|---|
 | Mux board (2-pack) | https://www.amazon.com/DEVMO-CD74HC4067-Channel-Multiplexer-Breakout/dp/B07R55JMDR |
-| Resistor kit (600 pcs, 30 values incl. 100R, 1K, 4K7, 10K, 47K, 100K) | https://www.amazon.com/Resistance-Kinds-Resistor-Assortment-resistors/dp/B099W6BTCX |
+| Resistor kit (BOJACK 1350 pcs, 50 values, 1% 1/4W metal film; Amazon stock) | https://www.amazon.com/BOJACK-Resistor-Ohm-5-6M-Resistors-Assortment/dp/B07P3MFG5D |
+| Resistor kit (600 pcs, 30 values; slower shipping) | https://www.amazon.com/Resistance-Kinds-Resistor-Assortment-resistors/dp/B099W6BTCX |
 | 2N3904 (100-pack) | https://www.amazon.com/Chanzon-N-Channel-Bipolar-Junction-Transistor/dp/B083TNW1M1 |
 | ESP32-WROOM-32 USB-C (3-pack, ELEGOO) | https://www.amazon.com/clp/B0D8T53CQ5 |
 | ESP32-WROOM-32 USB-C (3-pack, AITRIP, backup) | https://www.amazon.com/clp/B0CR5Y2JVD |
