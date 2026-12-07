@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM5908 M-Bus probe</title>
+<style>
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --text:#1d1d1b; --muted:#6b6b66; --line:#e2e1dc;
+  --accent:#1d6fb8; --accent-bg:#e6f1fb; --ok:#2f7d32; --ok-bg:#eaf3de; --bad:#b3261e; --bad-bg:#fcebeb;
+  --warn:#8a5a00; --warn-bg:#faeeda; --bus:#5b3fc4; --bus-bg:#eeedfe;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#191918; --card:#232321; --text:#ecebe6; --muted:#a3a29b; --line:#3a3a37;
+  --accent:#78b4ec; --accent-bg:#13324f; --ok:#97c459; --ok-bg:#20330f; --bad:#f09595; --bad-bg:#4a1717;
+  --warn:#efb34f; --warn-bg:#412402; --bus:#b3abf0; --bus-bg:#2b2560;
+}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
+header h1{font-size:17px;font-weight:600;margin:0 12px 0 0}
+main{padding:16px 20px;display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+section h2{font-size:15px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.span12{grid-column:span 12}.span8{grid-column:span 8}.span4{grid-column:span 4}.span7{grid-column:span 7}.span5{grid-column:span 5}
+@media (max-width:1000px){.span8,.span4,.span7,.span5{grid-column:span 12}}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:7px;padding:5px 11px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--muted)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+button.danger{color:var(--bad)}
+input,select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+input.mono{font-family:var(--mono)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.label{color:var(--muted);font-size:12px;min-width:84px}
+.pill{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.pill.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.pill.bus{background:var(--bus-bg);color:var(--bus);border-color:transparent}
+.spacer{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding:5px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:4px 6px;vertical-align:middle}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+td input{width:100%;padding:3px 6px}
+tr.bus td{background:var(--bus-bg)}
+tr.bus td.verdict{color:var(--bus);font-weight:600}
+.scroll{max-height:360px;overflow:auto}
+.mono{font-family:var(--mono)}
+#console{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px;height:300px;overflow:auto;white-space:pre-wrap;margin:0 0 8px}
+#console .tx{color:var(--accent)}
+#console .sys{color:var(--muted)}
+.big{font-family:var(--mono);font-size:30px;font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+#toast{position:fixed;right:18px;bottom:18px;max-width:420px;padding:10px 14px;border-radius:9px;background:var(--text);color:var(--bg);opacity:0;transition:opacity .25s;pointer-events:none;font-size:13px}
+#toast.show{opacity:.95}
+.unsupported{background:var(--bad-bg);color:var(--bad);padding:10px 14px;border-radius:9px;margin:12px 20px 0;display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CM5908 M-Bus probe</h1>
+  <button id="btnConnect" class="primary">Connect ESP32</button>
+  <button id="btnDemo">Demo mode</button>
+  <span id="connPill" class="pill">Not connected</span>
+  <span id="modePill" class="pill">Mode: –</span>
+  <span id="busPill" class="pill">Bus: not confirmed</span>
+  <span class="spacer"></span>
+  <span id="countPill" class="pill">Packets OK 0 · bad 0</span>
+</header>
+<div id="unsupported" class="unsupported">This browser has no Web Serial support. Open this page in Google Chrome or Microsoft Edge on your Mac. Demo mode still works.</div>
+
+<main>
+  <section class="span8">
+    <h2>Controls</h2>
+    <div class="row">
+      <span class="label">Mode</span>
+      <button data-mode="autoscan" class="modeBtn">Autoscan (13 pins)</button>
+      <button data-mode="scan" class="modeBtn">Scan (single probe)</button>
+      <button data-mode="sniff" class="modeBtn">Sniff</button>
+    </div>
+    <div class="row">
+      <span class="label">Responder</span>
+      <button id="btnAuto">Auto-reply 982: off</button>
+      <span class="small muted">Reply delay</span>
+      <input id="delayInput" type="number" min="0" max="500" value="10" style="width:72px">
+      <span class="small muted">ms</span>
+      <button id="btnDelay">Set</button>
+      <button id="btnWidths">Pulse widths: off</button>
+    </div>
+    <div class="row">
+      <span class="label">Send</span>
+      <input id="sendInput" class="mono" placeholder="hex, e.g. 98" style="width:180px" maxlength="32">
+      <label class="small"><input id="addChk" type="checkbox" checked> add checksum</label>
+      <span id="sendPreview" class="pill mono">–</span>
+      <button id="btnSend">Send</button>
+    </div>
+    <div class="row" style="margin-bottom:0">
+      <span class="label">Other</span>
+      <button id="btnStatus">Refresh status</button>
+      <button id="btnForce" class="danger">Force transmit…</button>
+      <span id="statusText" class="small muted mono"></span>
+    </div>
+  </section>
+
+  <section class="span4">
+    <h2>Single probe <span class="pill">scan mode</span></h2>
+    <div class="big" id="probeV">– V</div>
+    <div class="row" style="margin:4px 0 8px">
+      <span class="pill" id="probePulses">pulses –</span>
+      <span class="pill" id="probeGlitches">glitches –</span>
+    </div>
+    <div id="probeVerdict" class="small" style="min-height:20px"></div>
+    <div class="row" style="margin:10px 0 0">
+      <span class="small muted">Probe is on pin</span>
+      <select id="probePin"></select>
+      <button id="btnSaveProbe">Save to pin map</button>
+    </div>
+    <p class="hint">Pick the pin number, move the probe wire to it, cycle the radio or press CD, then save. Pulses are added up from when you picked the pin.</p>
+  </section>
+
+  <section class="span12">
+    <h2>Pin map <span class="pill" id="scanAge">no autoscan data yet</span>
+      <span class="spacer"></span>
+      <button id="btnResetStats">Reset min/max</button>
+      <button id="btnExportPins">Export CSV</button>
+      <button id="btnClearPins" class="danger">Clear map</button>
+    </h2>
+    <div class="scroll" style="max-height:none">
+    <table>
+      <thead><tr>
+        <th>Pin</th><th style="width:22%">Your label</th><th>Volts</th><th>Min</th><th>Max</th>
+        <th>Pulses</th><th>Total pulses</th><th>~Low ms</th><th>Source</th><th>Verdict</th>
+      </tr></thead>
+      <tbody id="pinBody"></tbody>
+    </table>
+    </div>
+    <p class="hint">Labels and readings are saved in this browser. "Total pulses" keeps counting across scans, so a pin that only pulses at power-up still stands out.</p>
+  </section>
+
+  <section class="span7">
+    <h2>Packet log
+      <span class="spacer"></span>
+      <label class="small"><input id="hidePings" type="checkbox"> hide pings</label>
+      <button id="btnExportLog">Export CSV</button>
+      <button id="btnClearLog" class="danger">Clear</button>
+    </h2>
+    <div class="scroll" id="logScroll">
+    <table>
+      <thead><tr><th>Time (s)</th><th>Dir</th><th>Hex</th><th>From</th><th>Checksum</th><th>Note</th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="span5">
+    <h2>Serial console
+      <span class="spacer"></span>
+      <button id="btnExportConsole">Save .txt</button>
+      <button id="btnClearConsole" class="danger">Clear</button>
+    </h2>
+    <pre id="console"></pre>
+    <div class="row" style="margin:0">
+      <input id="cmdInput" class="mono" placeholder="type any command, e.g. help" style="flex:1">
+      <button id="btnCmd">Send</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const PINS = 13;
+const STORE_KEY = 'cm5908-mbus-pinmap-v1';
+
+// ---------------- state ----------------
+const state = {
+  connected:false, demo:false, mode:'–', auto:false, widths:false, busConfirmed:false,
+  ok:0, bad:0, pins:[], packets:[], consoleLines:[], lastAutoscan:null
+};
+function blankPin(n){ return {pin:n, label:'', volts:null, min:null, max:null, pulses:null, total:0, lowMs:null, verdict:'', source:''}; }
+function loadPins(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){ const p = JSON.parse(raw); if(Array.isArray(p) && p.length===PINS){ state.pins = p; return; } }
+  }catch(e){}
+  state.pins = Array.from({length:PINS}, (_,i)=>blankPin(i+1));
+}
+function savePins(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.pins)); }catch(e){} }
+
+// ---------------- helpers ----------------
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),3200); }
+function checksum(hex){ let x=0; for(const c of hex) x ^= parseInt(c,16); return ((x+1)&15).toString(16).toUpperCase(); }
+function cleanHex(s){ return s.toUpperCase().replace(/[^0-9A-F]/g,''); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function download(name, text, type){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));
+  a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function stamp(){ return new Date().toISOString().slice(0,19).replace(/[:T]/g,'-'); }
+function csvCell(v){ v = v==null ? '' : String(v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+
+// ---------------- console ----------------
+function logConsole(text, cls){
+  state.consoleLines.push((cls==='tx'?'> ':'')+text);
+  if(state.consoleLines.length>5000) state.consoleLines.shift();
+  const c=$('console'); const atBottom = c.scrollTop + c.clientHeight >= c.scrollHeight - 20;
+  const span=document.createElement('span'); if(cls) span.className=cls;
+  span.textContent=(cls==='tx'?'> ':'')+text+'\n'; c.appendChild(span);
+  while(c.childNodes.length>1500) c.removeChild(c.firstChild);
+  if(atBottom) c.scrollTop=c.scrollHeight;
+}
+
+// ---------------- transport ----------------
+let port=null, reader=null, writer=null, readLoopDone=null;
+const enc = new TextEncoder();
+
+async function connect(){
+  if(!('serial' in navigator)){ toast('Web Serial needs Chrome or Edge.'); return; }
+  try{
+    port = await navigator.serial.requestPort();
+    await port.open({baudRate:115200});
+    writer = port.writable.getWriter();
+    state.connected=true; stopDemo(); updateHeader();
+    logConsole('Connected at 115200 baud','sys');
+    readLoopDone = readLoop();
+    setTimeout(()=>sendCmd('status'),600);
+  }catch(e){ if(e.name!=='NotFoundError') toast('Could not connect: '+e.message); }
+}
+async function disconnect(){
+  try{ if(reader){ await reader.cancel(); } }catch(e){}
+  try{ if(readLoopDone) await readLoopDone; }catch(e){}
+  try{ if(writer){ writer.releaseLock(); } }catch(e){}
+  try{ if(port) await port.close(); }catch(e){}
+  port=reader=writer=null; state.connected=false; updateHeader();
+  logConsole('Disconnected','sys');
+}
+async function readLoop(){
+  const decoder = new TextDecoderStream();
+  const closed = port.readable.pipeTo(decoder.writable).catch(()=>{});
+  reader = decoder.readable.getReader();
+  let buf='';
+  try{
+    while(true){
+      const {value, done} = await reader.read();
+      if(done) break;
+      buf += value;
+      let i;
+      while((i = buf.search(/\r?\n/)) >= 0){
+        const line = buf.slice(0,i); buf = buf.slice(i + (buf[i]==='\r'?2:1));
+        handleLine(line);
+      }
+    }
+  }catch(e){ logConsole('Read error: '+e.message,'sys'); }
+  finally{ try{ reader.releaseLock(); }catch(e){} await closed; }
+  if(state.connected){ state.connected=false; updateHeader(); logConsole('Port closed','sys'); }
+}
+async function sendCmd(cmd){
+  cmd = cmd.trim(); if(!cmd) return;
+  if(state.demo){ logConsole(cmd,'tx'); demoCommand(cmd); return; }
+  if(!state.connected || !writer){ toast('Connect the ESP32 or start demo mode first.'); return; }
+  logConsole(cmd,'tx');
+  try{ await writer.write(enc.encode(cmd+'\n')); }catch(e){ toast('Send failed: '+e.message); }
+}
+
+// ---------------- parser ----------------
+let scanBlock = null;
+let lastPacket = null;
+function handleLine(raw){
+  const line = raw.replace(/\s+$/,'');
+  if(line.length) logConsole(line);
+  let m;
+
+  if(/^pin\s+volts\s+pulses/.test(line)){ scanBlock = []; return; }
+  if(scanBlock){
+    m = line.match(/^\s*(\d{1,2})\s+(-?[\d.]+)\s+(\d+)\s+([\d.]+)\s+(.*)$/);
+    if(m){ scanBlock.push({pin:+m[1], volts:+m[2], pulses:+m[3], lowMs:+m[4], verdict:m[5].trim()}); return; }
+    if(/^\(each pin sampled/.test(line)){ if(scanBlock.length) applyAutoscan(scanBlock); scanBlock = null; return; }
+    if(line===''){ return; }
+    scanBlock = null;
+  }
+
+  m = line.match(/^V=\s*([\d.]+)\s+pulses=\s*(\d+)\s+glitches=\s*(\d+)\s+(.*)$/);
+  if(m){ applyProbe(+m[1], +m[2], +m[3], m[4].trim()); setMode('scan'); return; }
+
+  m = line.match(/^\[\s*([\d.]+) s\]\s+(RX|TX)\s+(.*)$/);
+  if(m){ parsePacket(+m[1], m[2], m[3]); return; }
+
+  m = line.match(/^\s+widths us:(.*)$/);
+  if(m && lastPacket){ lastPacket.widths = m[1].trim(); renderLog(); return; }
+
+  m = line.match(/^mode=(\w+) auto=(\w+) delay=(\d+)ms widths=(\w+) busConfirmed=(\w+) force=(\w+) idleV=([\d.]+) ok=(\d+) bad=(\d+)/);
+  if(m){
+    setMode(m[1]); state.auto = m[2]==='on'; $('delayInput').value=m[3]; state.widths = m[4]==='on';
+    state.busConfirmed = m[5]==='yes'; state.ok=+m[8]; state.bad=+m[9];
+    $('statusText').textContent = 'idle '+m[7]+' V · force '+m[6];
+    updateHeader(); return;
+  }
+
+  if(/Bus confirmed/.test(line)){ state.busConfirmed=true; updateHeader(); toast('Bus confirmed on this pin. Transmit is allowed.'); return; }
+  if(/^TX blocked/.test(line)){ toast('Transmit blocked: the bus is not confirmed yet.'); return; }
+  if(/^Auto-reply 982 to pings: ON/.test(line)){ state.auto=true; updateHeader(); return; }
+  if(/^Auto-reply: OFF/.test(line)){ state.auto=false; updateHeader(); return; }
+  if(/^Pulse widths: ON/.test(line)){ state.widths=true; updateHeader(); return; }
+  if(/^Pulse widths: OFF/.test(line)){ state.widths=false; updateHeader(); return; }
+  m = line.match(/^Reply delay = (\d+) ms/); if(m){ $('delayInput').value=m[1]; return; }
+  if(/^Autoscan:/.test(line)){ setMode('autoscan'); return; }
+  if(/^Scan mode/.test(line)){ setMode('scan'); return; }
+  if(/^Sniff mode/.test(line)){ setMode('sniff'); return; }
+  if(/^Transmit forced ON/.test(line)){ toast('Transmit forced on.'); return; }
+}
+
+function parsePacket(t, dir, rest){
+  let p = {t, dir, hex:'', from:'', check:'', note:'', widths:''};
+  let m;
+  if(dir==='TX'){
+    p.hex = rest.trim(); p.from='ESP32'; p.check = p.hex.length>1 && checksum(p.hex.slice(0,-1))===p.hex.slice(-1) ? 'OK' : '–';
+    if(p.hex==='982') p.note='ping OK';
+  }else if((m = rest.match(/^([0-9A-F]+)\s+checksum OK\s+from (\w+)(.*)$/))){
+    p.hex=m[1]; p.from=m[2]; p.check='OK'; if(/PING/.test(m[3])) p.note='ping';
+    state.ok++;
+  }else if((m = rest.match(/^(\S+)\s+checksum OK only with LSB-first bit order \(raw MSB view: (\w+)\)/))){
+    p.hex=m[1]; p.check='OK (LSB first)'; p.note='raw MSB view '+m[2]; state.ok++;
+  }else if((m = rest.match(/^(\S+)\s+checksum FAIL \((\d+) bits\)/))){
+    p.hex=m[1]; p.check='FAIL'; p.note=m[2]+' bits'; state.bad++;
+  }else if((m = rest.match(/^(\d+) bits \(not a multiple of 4\): ([01]+)/))){
+    p.hex=m[2]; p.check='FAIL'; p.note=m[1]+' bits, not nibbles'; state.bad++;
+  }else{ p.hex=rest; }
+  state.packets.push(p); if(state.packets.length>5000) state.packets.shift();
+  lastPacket = p; renderLog(); updateHeader();
+}
+
+function applyAutoscan(rows){
+  for(const r of rows){
+    const p = state.pins[r.pin-1]; if(!p) continue;
+    p.volts=r.volts; p.pulses=r.pulses; p.lowMs=r.lowMs; p.verdict=r.verdict; p.source='autoscan';
+    p.min = p.min==null ? r.volts : Math.min(p.min, r.volts);
+    p.max = p.max==null ? r.volts : Math.max(p.max, r.volts);
+    p.total = (p.total||0) + r.pulses;
+  }
+  state.lastAutoscan = Date.now(); setMode('autoscan'); savePins(); renderPins();
+}
+
+let lastProbe = null;
+let probeAcc = {pulses:0, busVerdict:null, min:null, max:null};
+function resetProbeAcc(){ probeAcc = {pulses:0, busVerdict:null, min:null, max:null}; }
+function applyProbe(v, pulses, glitches, verdict){
+  lastProbe = {v, pulses, glitches, verdict};
+  probeAcc.pulses += pulses;
+  if(/BUS/.test(verdict)) probeAcc.busVerdict = verdict;
+  probeAcc.min = probeAcc.min==null ? v : Math.min(probeAcc.min, v);
+  probeAcc.max = probeAcc.max==null ? v : Math.max(probeAcc.max, v);
+  $('probeV').textContent = v.toFixed(2)+' V';
+  $('probePulses').textContent = 'pulses '+pulses+' (total '+probeAcc.pulses+')';
+  $('probePulses').className = 'pill'+(pulses>0?' bus':'');
+  $('probeGlitches').textContent = 'glitches '+glitches;
+  $('probeVerdict').textContent = verdict;
+  $('probeVerdict').style.color = /BUS/.test(verdict) ? 'var(--bus)' : '';
+}
+
+// ---------------- rendering ----------------
+function setMode(m){ state.mode=m; updateHeader(); }
+function updateHeader(){
+  const cp=$('connPill');
+  if(state.demo){ cp.textContent='Demo mode'; cp.className='pill warn'; }
+  else if(state.connected){ cp.textContent='Connected'; cp.className='pill ok'; }
+  else { cp.textContent='Not connected'; cp.className='pill'; }
+  $('btnConnect').textContent = state.connected ? 'Disconnect' : 'Connect ESP32';
+  $('btnDemo').textContent = state.demo ? 'Stop demo' : 'Demo mode';
+  $('modePill').textContent='Mode: '+state.mode;
+  $('busPill').textContent = state.busConfirmed ? 'Bus confirmed' : 'Bus: not confirmed';
+  $('busPill').className = 'pill'+(state.busConfirmed?' ok':'');
+  $('countPill').textContent='Packets OK '+state.ok+' · bad '+state.bad;
+  $('countPill').className='pill'+(state.bad>0?' warn':'');
+  document.querySelectorAll('.modeBtn').forEach(b=>b.classList.toggle('on', b.dataset.mode===state.mode));
+  $('btnAuto').textContent='Auto-reply 982: '+(state.auto?'on':'off'); $('btnAuto').classList.toggle('on', state.auto);
+  $('btnWidths').textContent='Pulse widths: '+(state.widths?'on':'off'); $('btnWidths').classList.toggle('on', state.widths);
+}
+function fmt(v, d){ return v==null ? '–' : (+v).toFixed(d); }
+function renderPins(){
+  const body=$('pinBody');
+  const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.pin : null;
+  body.innerHTML = state.pins.map(p=>{
+    const isBus = /BUS/.test(p.verdict) || (p.total>0 && p.volts>4 && p.volts<13);
+    return `<tr class="${isBus?'bus':''}">
+      <td class="num">${p.pin}</td>
+      <td><input data-pin="${p.pin}" value="${esc(p.label)}" placeholder="e.g. ground, bus, audio L"></td>
+      <td class="num">${fmt(p.volts,2)}</td><td class="num">${fmt(p.min,2)}</td><td class="num">${fmt(p.max,2)}</td>
+      <td class="num">${p.pulses==null?'–':p.pulses}</td><td class="num">${p.total||0}</td>
+      <td class="num">${fmt(p.lowMs,2)}</td><td class="small muted">${esc(p.source)}</td>
+      <td class="verdict small">${esc(p.verdict)}</td></tr>`;
+  }).join('');
+  body.querySelectorAll('input[data-pin]').forEach(inp=>{
+    inp.addEventListener('input', e=>{ state.pins[+e.target.dataset.pin-1].label=e.target.value; savePins(); });
+  });
+  if(focused){ const el=body.querySelector(`input[data-pin="${focused}"]`); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+  $('scanAge').textContent = state.lastAutoscan ? 'last autoscan '+new Date(state.lastAutoscan).toLocaleTimeString() : 'no autoscan data yet';
+}
+function renderLog(){
+  const hide=$('hidePings').checked;
+  const rows = state.packets.filter(p=>!(hide && (p.note==='ping' || p.note==='ping OK'))).slice(-400);
+  const s=$('logScroll'); const atBottom = s.scrollTop + s.clientHeight >= s.scrollHeight - 20;
+  $('logBody').innerHTML = rows.map(p=>{
+    const cls = p.check.startsWith('OK') ? 'ok' : (p.check==='FAIL' ? 'bad' : '');
+    return `<tr><td class="num">${p.t.toFixed(3)}</td><td>${p.dir}</td><td class="mono">${esc(p.hex)}</td>
+      <td>${esc(p.from)}</td><td><span class="pill ${cls}">${esc(p.check||'–')}</span></td>
+      <td class="small">${esc(p.note)}${p.widths?'<div class="muted mono small">'+esc(p.widths)+'</div>':''}</td></tr>`;
+  }).join('');
+  if(atBottom) s.scrollTop=s.scrollHeight;
+}
+
+// ---------------- exports ----------------
+function exportPins(){
+  const head=['pin','label','volts','min','max','pulses_last','pulses_total','low_ms','source','verdict'];
+  const lines=[head.join(',')].concat(state.pins.map(p=>[p.pin,p.label,p.volts,p.min,p.max,p.pulses,p.total,p.lowMs,p.source,p.verdict].map(csvCell).join(',')));
+  download('cm5908-pin-map-'+stamp()+'.csv', lines.join('\n'), 'text/csv');
+}
+function exportLog(){
+  const head=['time_s','dir','hex','from','checksum','note','widths_us'];
+  const lines=[head.join(',')].concat(state.packets.map(p=>[p.t,p.dir,p.hex,p.from,p.check,p.note,p.widths].map(csvCell).join(',')));
+  download('cm5908-packets-'+stamp()+'.csv', lines.join('\n'), 'text/csv');
+}
+
+// ---------------- demo mode ----------------
+const demo = {timer:null, t0:0, mode:'sniff', auto:false, widths:false, delay:10, force:false, confirmed:false, ok:0, bad:0, nextPing:0, step:0};
+const DEMO_PINS = [
+  {v:0.00,k:'gnd'},{v:0.00,k:'gnd'},{v:12.42,k:'pwr'},{v:2.48,k:'aud'},{v:2.51,k:'aud'},{v:0.00,k:'off'},
+  {v:9.86,k:'bus'},{v:0.00,k:'off'},{v:5.03,k:'ctl'},{v:2.50,k:'aud'},{v:0.00,k:'gnd'},{v:0.00,k:'off'},{v:0.02,k:'off'}
+];
+function demoVerdict(v, dips){
+  if(dips>=2 && v>4 && v<13) return 'DATA PULSES  <== BUS';
+  if(v<0.5) return '~0 V: ground or unused (check continuity, radio OFF)';
+  if(v>=11.5) return '12-14 V steady: power / ACC';
+  if(v>7) return '~10 V idle: bus candidate (cycle power / press CD)';
+  if(v>4.3 && v<5.7) return '~5 V steady: power-on / control line or 5 V bus';
+  return 'low steady: audio bias or logic';
+}
+function demoTime(){ return ((Date.now()-demo.t0)/1000 + 12.5).toFixed(3).padStart(9,' '); }
+function demoEmit(s){ handleLine(s); }
+function startDemo(){
+  if(state.connected){ toast('Disconnect the ESP32 first.'); return; }
+  state.demo=true; Object.assign(demo,{t0:Date.now(), mode:'sniff', auto:false, widths:false, delay:10, force:false, confirmed:false, ok:0, bad:0, nextPing:Date.now()+1500, step:0});
+  state.ok=0; state.bad=0; state.busConfirmed=false; state.auto=false; state.widths=false;
+  logConsole('Demo mode: simulated ESP32 and CM5908. Pin 7 is the simulated bus.','sys');
+  ['','=== CM5908 M-Bus probe ===','Commands: autoscan | scan | sniff | auto on | auto off | send <hex> | sendc <hex> |','          delay <ms> | widths on | widths off | force | status | help',"Starting in sniff mode. Type 'autoscan' (mux board) or 'scan' (single probe) to find the bus pin."].forEach(demoEmit);
+  setMode('sniff'); updateHeader();
+  demo.timer = setInterval(demoTick, 250);
+}
+function stopDemo(){ if(demo.timer){ clearInterval(demo.timer); demo.timer=null; } if(state.demo){ state.demo=false; logConsole('Demo stopped','sys'); updateHeader(); } }
+function demoWidths(hex){
+  const w=[]; for(const c of hex){ const v=parseInt(c,16); for(let b=3;b>=0;b--) w.push(((v>>b)&1) ? 1790+Math.round(Math.random()*30) : 595+Math.round(Math.random()*20)); }
+  return '    widths us: '+w.join(' ');
+}
+function demoRx(hex){
+  demoEmit(`[${demoTime()} s] RX ${hex.padEnd(16,' ')} checksum OK   from ${hex[0]==='1'?'radio':'changer'}${hex==='18A'?'   <- PING':''}`);
+  if(demo.widths) demoEmit(demoWidths(hex));
+  demo.ok++;
+  if(!demo.confirmed){ demo.confirmed=true; demoEmit('>>> Bus confirmed on this pin. Transmit is now allowed.'); }
+}
+function demoTx(hex){ demoEmit(`[${demoTime()} s] TX ${hex}`); }
+let lastDemoScan = 0;
+function demoTick(){
+  const now = Date.now();
+  if(demo.mode==='autoscan' && now - lastDemoScan >= 1000){
+    lastDemoScan = now;
+    demo.step++; const pinging = demo.step % 2 === 0;
+    demoEmit(''); demoEmit('pin   volts   pulses  ~low ms   verdict');
+    DEMO_PINS.forEach((p,i)=>{
+      const v = p.v + (p.v>0.1 ? (Math.random()-0.5)*0.06 : 0);
+      const dips = p.k==='bus' && pinging ? 9+Math.floor(Math.random()*6) : 0;
+      const low = dips ? (0.9+Math.random()*0.5) : 0;
+      demoEmit(`${String(i+1).padStart(2)}   ${v.toFixed(2).padStart(6)}   ${String(dips).padStart(5)}   ${low.toFixed(2).padStart(6)}    ${demoVerdict(v,dips)}`);
+    });
+    demoEmit('(each pin sampled every ~233 us; \'volts\' is the average)');
+  }
+  if(demo.mode==='scan' && now - lastDemoScan >= 500){
+    lastDemoScan = now;
+    const p = DEMO_PINS[(+$('probePin').value||1)-1];
+    const v = p.v + (p.v>0.1 ? (Math.random()-0.5)*0.06 : 0);
+    const dips = p.k==='bus' && Math.random()<0.4 ? 4+Math.floor(Math.random()*4) : 0;
+    demoEmit(`V=${v.toFixed(2).padStart(5)}  pulses=${String(dips).padStart(3)}  glitches=  0   ${dips>0 ? 'DATA PULSES ON THIS PIN  <== THIS IS THE BUS' : demoVerdict(v,0)}`);
+  }
+  if(demo.mode==='sniff' && now >= demo.nextPing){
+    demo.nextPing = now + 2000 + Math.random()*1000;
+    demoRx('18A');
+    if(demo.auto){
+      setTimeout(()=>{ if(!state.demo) return; demoTx('982');
+        setTimeout(()=>{ if(!state.demo) return; demoRx('199'); }, 120); }, demo.delay+40);
+    }
+    if(Math.random()<0.08){ setTimeout(()=>{ if(!state.demo) return; demoEmit(`[${demoTime()} s] RX 181              checksum FAIL (12 bits)`); demo.bad++; }, 600); }
+  }
+}
+function demoCommand(cmd){
+  const lc=cmd.toLowerCase();
+  const say = s => setTimeout(()=>{ if(state.demo) demoEmit(s); }, 60);
+  if(lc==='autoscan'){ demo.mode='autoscan'; say('Autoscan: all 13 pins via mux, once per second. Cycle radio power / press CD.'); }
+  else if(lc==='scan'){ demo.mode='scan'; say('Scan mode: move the probe pin to pin.'); }
+  else if(lc==='sniff'){ demo.mode='sniff'; say('Sniff mode.'); }
+  else if(lc==='auto on'){ demo.auto=true; say('Auto-reply 982 to pings: ON'); }
+  else if(lc==='auto off'){ demo.auto=false; say('Auto-reply: OFF'); }
+  else if(lc==='widths on'){ demo.widths=true; say('Pulse widths: ON'); }
+  else if(lc==='widths off'){ demo.widths=false; say('Pulse widths: OFF'); }
+  else if(lc==='force'){ demo.force=true; say('Transmit forced ON. Only do this with the probe on the bus pin!'); }
+  else if(lc.startsWith('delay ')){ demo.delay=parseInt(cmd.slice(6))||0; say('Reply delay = '+demo.delay+' ms'); }
+  else if(lc.startsWith('sendc ')||lc.startsWith('send ')){
+    if(!demo.confirmed && !demo.force){ say("TX blocked: bus not confirmed yet (need a valid packet on a 4-13 V line). Type 'force' to override."); return; }
+    let h = cleanHex(cmd.slice(lc.startsWith('sendc ')?6:5)); if(lc.startsWith('sendc ')) h += checksum(h);
+    setTimeout(()=>{ if(state.demo) demoTx(h); }, 60);
+  }
+  else if(lc==='status'){ say(`mode=${demo.mode} auto=${demo.auto?'on':'off'} delay=${demo.delay}ms widths=${demo.widths?'on':'off'} busConfirmed=${demo.confirmed?'yes':'no'} force=${demo.force?'yes':'no'} idleV=9.86 ok=${demo.ok} bad=${demo.bad}`); }
+  else if(lc==='help'){ say('Commands: autoscan | scan | sniff | auto on | auto off | send <hex> | sendc <hex> |'); say('          delay <ms> | widths on | widths off | force | status | help'); }
+  else { say('Unknown command: '+cmd); }
+}
+
+// ---------------- wiring up the UI ----------------
+function init(){
+  loadPins();
+  if(!('serial' in navigator)) $('unsupported').style.display='block';
+  $('probePin').innerHTML = Array.from({length:PINS},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+
+  $('probePin').onchange = resetProbeAcc;
+  $('btnConnect').onclick = ()=> state.connected ? disconnect() : connect();
+  $('btnDemo').onclick = ()=> state.demo ? stopDemo() : startDemo();
+  document.querySelectorAll('.modeBtn').forEach(b=> b.onclick = ()=> sendCmd(b.dataset.mode));
+  $('btnAuto').onclick = ()=> sendCmd(state.auto ? 'auto off' : 'auto on');
+  $('btnWidths').onclick = ()=> sendCmd(state.widths ? 'widths off' : 'widths on');
+  $('btnDelay').onclick = ()=>{ const v=Math.max(0, Math.min(500, parseInt($('delayInput').value)||0)); sendCmd('delay '+v); };
+  $('btnStatus').onclick = ()=> sendCmd('status');
+  $('btnForce').onclick = ()=>{ if(confirm('Force transmit even though the bus is not confirmed?\n\nOnly do this with the probe wire on the bus pin. On a power pin the transmit transistor shorts that line.')) sendCmd('force'); };
+
+  const updatePreview = ()=>{
+    const h=cleanHex($('sendInput').value);
+    $('sendPreview').textContent = h ? (h + ($('addChk').checked ? checksum(h) : '')) : '–';
+  };
+  $('sendInput').addEventListener('input', updatePreview); $('addChk').addEventListener('change', updatePreview);
+  const doSend = ()=>{
+    const h=cleanHex($('sendInput').value); if(!h){ toast('Enter hex digits first.'); return; }
+    sendCmd(($('addChk').checked ? 'sendc ' : 'send ') + h);
+  };
+  $('btnSend').onclick = doSend; $('sendInput').addEventListener('keydown', e=>{ if(e.key==='Enter') doSend(); });
+
+  const doCmd = ()=>{ const v=$('cmdInput').value; if(!v.trim()) return; sendCmd(v); $('cmdInput').value=''; };
+  $('btnCmd').onclick = doCmd; $('cmdInput').addEventListener('keydown', e=>{ if(e.key==='Enter') doCmd(); });
+
+  $('btnSaveProbe').onclick = ()=>{
+    if(!lastProbe){ toast('No scan reading yet. Switch to Scan mode first.'); return; }
+    const n=+$('probePin').value, p=state.pins[n-1];
+    p.volts=lastProbe.v; p.pulses=probeAcc.pulses; p.total=(p.total||0)+probeAcc.pulses;
+    p.verdict=probeAcc.busVerdict || lastProbe.verdict; p.source='probe';
+    p.min = p.min==null ? probeAcc.min : Math.min(p.min,probeAcc.min); p.max = p.max==null ? probeAcc.max : Math.max(p.max,probeAcc.max);
+    savePins(); renderPins(); toast('Saved pin '+n+': '+lastProbe.v.toFixed(2)+' V, '+probeAcc.pulses+' pulses since you picked it.');
+    resetProbeAcc();
+  };
+  $('btnResetStats').onclick = ()=>{ state.pins.forEach(p=>{p.min=null;p.max=null;p.total=0;}); savePins(); renderPins(); };
+  $('btnClearPins').onclick = ()=>{ if(confirm('Clear all pin readings and labels?')){ state.pins=Array.from({length:PINS},(_,i)=>blankPin(i+1)); state.lastAutoscan=null; savePins(); renderPins(); } };
+  $('btnExportPins').onclick = exportPins;
+  $('btnExportLog').onclick = exportLog;
+  $('btnClearLog').onclick = ()=>{ state.packets=[]; lastPacket=null; renderLog(); };
+  $('hidePings').onchange = renderLog;
+  $('btnExportConsole').onclick = ()=> download('cm5908-console-'+stamp()+'.txt', state.consoleLines.join('\n'));
+  $('btnClearConsole').onclick = ()=>{ $('console').textContent=''; state.consoleLines=[]; };
+
+  if('serial' in navigator){
+    navigator.serial.addEventListener('disconnect', e=>{ if(port && e.target===port){ state.connected=false; port=null; writer=null; updateHeader(); logConsole('ESP32 unplugged','sys'); } });
+  }
+  renderPins(); renderLog(); updateHeader();
+}
+init();
+</script>
+</body>
+</html>

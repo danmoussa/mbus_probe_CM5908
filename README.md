@@ -33,6 +33,7 @@ changer audio inputs.
 | `firmware/mbus_probe/mbus_probe.ino` | ESP32 probe: 13-pin autoscan, single-pin scan, packet sniffer, ping responder |
 | `pulseview/alpine_mbus/` | sigrok / PulseView protocol decoder for M-Bus |
 | `tools/test_decoder.py` | Offline test of the decoder on a simulated capture |
+| `app/index.html` | Browser control panel for the probe (Chrome/Edge, USB via Web Serial) |
 
 ## Hardware
 
@@ -100,6 +101,26 @@ PORT=$(ls /dev/cu.usbserial-* /dev/cu.wchusbserial* /dev/cu.SLAB_USBtoUART 2>/de
 | `widths on` / `widths off` | Print raw pulse widths per packet |
 | `force` | Allow transmit before the bus is confirmed |
 | `status`, `help` | |
+
+## Browser app
+
+`app/index.html` is a single-page control panel for the probe sketch. It talks
+to the ESP32 over USB with Web Serial, so it needs **Google Chrome or Microsoft Edge**
+(Safari and Firefox don't support Web Serial). No install, no firmware change.
+
+```bash
+open -a "Google Chrome" ~/mbus_probe_CM5908/app/index.html
+```
+
+- **Connect ESP32**: pick the ESP32's USB serial port (115200 baud). Close
+  `arduino-cli monitor` / the Arduino serial monitor first, because only one program can hold the port.
+- **Demo mode**: simulated ESP32 + radio (bus on pin 7) to try everything without hardware.
+- **Controls**: autoscan / scan / sniff, auto-reply 982, reply delay, pulse widths,
+  send hex with automatic checksum, force transmit (asks first).
+- **Pin map**: live volts, min/max, pulses and running total per pin, bus row highlighted,
+  your own labels per pin; saved in the browser. Single-probe readings can be saved to any pin.
+- **Packet log**: decoded RX/TX packets with checksum status and pulse widths.
+- **Export**: pin map CSV, packet log CSV, console .txt.
 
 ## PulseView decoder
 
