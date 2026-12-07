@@ -43,6 +43,7 @@ Any equivalent part works. These are just examples that match the specs above.
 | 2N3904 (100-pack) | https://www.amazon.com/Chanzon-N-Channel-Bipolar-Junction-Transistor/dp/B083TNW1M1 |
 | ESP32-WROOM-32 USB-C (3-pack, ELEGOO) | https://www.amazon.com/clp/B0D8T53CQ5 |
 | ESP32-WROOM-32 USB-C (3-pack, AITRIP, backup) | https://www.amazon.com/clp/B0CR5Y2JVD |
+| Expansion board for 30-pin ESP32 (3-pack, screw terminals + headers) | https://www.amazon.com/Expansion-Breakout-Terminal-Compatible-Development/dp/B0CYZWW78B |
 | Breadboards + M-M / M-F / F-F wires | https://www.amazon.com/Solderless-Breadboard-Boards-Flexible-Jumper/dp/B0GVD11LSS |
 
 Note: most 30-value kits have **20 kΩ but not 22 kΩ**. Use 20 kΩ for the Q1 base
