@@ -9,6 +9,9 @@ changer audio inputs.
 
 > Status: **bench probing.** Pin map and protocol of the CM5908 are not confirmed yet.
 
+**New here? Start with [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md)**: a step-by-step checklist
+from ordering parts to talking to the radio.
+
 ## Background
 
 - The CM5908 (Alpine-built, 1989–93 E30) only talks to BMW's own Alpine changers
@@ -35,6 +38,7 @@ changer audio inputs.
 | `tools/test_decoder.py` | Offline test of the decoder on a simulated capture |
 | `app/index.html` | Browser control panel for the probe (Chrome/Edge, USB via Web Serial) |
 | `docs/BOM.md` | Parts list: resistors, transistors, mux board, later-phase parts |
+| `docs/GETTING_STARTED.md` | Step-by-step checklist: install, flash, wire, scan, sniff, reply |
 
 ## Hardware
 
