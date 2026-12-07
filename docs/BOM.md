@@ -10,7 +10,7 @@ and is included in common assorted resistor kits.
 | 47 kΩ | 13 | Autoscan dividers, one per socket pin (top) |
 | 4.7 kΩ | 13 | Autoscan dividers, one per socket pin (bottom, to GND) |
 | 100 kΩ | 1 | Probe voltage sense (P → GPIO34) |
-| 22 kΩ | 1 | Receive: P → Q1 base |
+| 22 kΩ (or 20 kΩ) | 1 | Receive: P → Q1 base |
 | 10 kΩ | 4 | Voltage sense to GND · Q1 base to GND · Q1 pull-up to 3V3 · Q2 base to GND |
 | 1 kΩ | 1 | Transmit: GPIO25 → Q2 base |
 | 100 Ω | 1 | Transmit: Q2 collector → P |
@@ -31,6 +31,21 @@ Total: 13 × 47k, 13 × 4.7k, 4 × 10k, 1 × 100k, 1 × 22k, 1–6 × 1k, 1 × 1
 | CD74HC4067 16-channel mux breakout | 1 | Only for 13-pin autoscan |
 | Breadboard (full size) | 1–2 | |
 | Male-male + male-female jumper wires | 1 pack | |
+
+## Example Amazon listings (checked Dec 2026)
+
+Any equivalent part works. These are just examples that match the specs above.
+
+| Part | Example listing |
+|---|---|
+| Mux board (2-pack) | https://www.amazon.com/DEVMO-CD74HC4067-Channel-Multiplexer-Breakout/dp/B07R55JMDR |
+| Resistor kit (600 pcs, 30 values incl. 100R, 1K, 4K7, 10K, 47K, 100K) | https://www.amazon.com/Resistance-Kinds-Resistor-Assortment-resistors/dp/B099W6BTCX |
+| 2N3904 (100-pack) | https://www.amazon.com/Chanzon-N-Channel-Bipolar-Junction-Transistor/dp/B083TNW1M1 |
+| ESP32-WROOM-32 USB-C (3 boards + expansion boards) | https://www.amazon.com/DWEII-Development-Bluetooth-ESP32-DevKitC-32-ESP-WROOM-32/dp/B0C5MJ6CPL |
+| Breadboards + M-M / M-F / F-F wires | https://www.amazon.com/Solderless-Breadboard-Boards-Flexible-Jumper/dp/B0GVD11LSS |
+
+Note: most 30-value kits have **20 kΩ but not 22 kΩ**. Use 20 kΩ for the Q1 base
+resistor; it works the same (bus "high" threshold becomes ~2 V instead of ~3.7 V).
 
 ## Later phases (not needed yet)
 
