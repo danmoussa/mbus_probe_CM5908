@@ -8,22 +8,25 @@
 
 ```
                     [ T ]
-                  5V Power  ──► power-switch enable
+                  5V Power  ──► power switch (turns box on with radio)
 
 [ A1 ]       [ A2 ]       [ A3 ]       [ A4 ]
-   L ◄ audio   FL  (NC)     FR  (NC)    MUTE (NC)
+   L ◄ audio  NOT USED     NOT USED     NOT USED
 
 [ B1 ]       [ B2 ]       [ B3 ]       [ B4 ]
-  BATT ► pwr  PACKOUT B►RX PACKIN B◄TX  IN-GND ◄ audio L cold
+  BATT ► pwr  PACKOUT B►RX PACKIN B◄TX  IN-GND ◄ audio L return
 
 [ C1 ]       [ C2 ]       [ C3 ]       [ C4 ]
-   R ◄ audio   RL  (NC)     RR  (NC)    IN-GND ◄ audio R cold
+   R ◄ audio  NOT USED     NOT USED     IN-GND ◄ audio R return
 
    Metal shell = chassis GND ─► box GND
 ```
 
-NC = not connected. FL/FR/RL/RR/MUTE are the radio's own outputs — never
-drive them. Tape or heat-shrink their ends.
+**Sound path:** phone → Bluetooth → ESP32 → DAC → **L (A1) and R (C1)** → radio → speakers.
+
+**NOT USED** = A2 (FL), A3 (FR), A4 (MUTE), C2 (RL), C3 (RR). These carry sound
+*out* of the radio to the car's amps — the radio handles them itself. Connect
+nothing to them; tape or heat-shrink each wire end.
 
 ## 2. Pin-to-pin table
 
@@ -38,7 +41,7 @@ drive them. Tape or heat-shrink their ends.
 | B4 | IN-GND | T1 secondary cold | wire |
 | C1 | Audio R in | DAC ROUT | T2 transformer, R13 470 Ω |
 | C4 | IN-GND | T2 secondary cold | wire |
-| A2, A3, A4, C2, C3 | FL, FR, MUTE, RL, RR | nothing | — |
+| A2, A3, A4, C2, C3 | NOT USED (FL, FR, MUTE, RL, RR — radio outputs) | nothing — tape ends | — |
 
 | ESP32 pin | Connects to | Notes |
 |---|---|---|
