@@ -25,7 +25,9 @@ Packet playingReply(uint8_t track, uint16_t seconds) {
 }
 
 // 99 s tt ii mm ss fff f  (s: 1 preparing, 2 stopped, 3 paused, 4 playing,
-// 5 spin-up, 6 FF, 7 REW). Index 00, flags 0001 — matches a real Alpine 5952
+// 5 spin-up, 6 FF, 7 REW). Index 00, flags 0001. The LAST nibble tells the
+// radio whether to mute its changer input (kiora: 0-3 = amp on, 4-15 = muted),
+// so it must stay 1 while playing — matches a real Alpine 5952
 // changer in Hohensohn's labelled log ("9940100000000015" = track 01, 00:00).
 Packet statusReply(uint8_t state, uint8_t track, uint16_t seconds) {
   uint8_t mm = (uint8_t)((seconds / 60) % 100);
@@ -101,6 +103,9 @@ void Changer::onRadioPacket(const Packet& p, Output& out) {
     out.event = Event::Pause;
     return;
   }
+  // FF/REW direction CONFLICT: picohari's table says 11105 = FF, 11109 = REW;
+  // kiora's bit decode (111gh, h bit3 = FF, bit2 = REW) says the opposite.
+  // Following picohari. If the CM5908 skips the wrong way, swap these two.
   // FF start (11105 playing, 11106 paused) -> Next track on the phone.
   if (len == 5 && (p.startsWith("11105") || p.startsWith("11106"))) {
     active_ = true;
