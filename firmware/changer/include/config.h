@@ -1,12 +1,12 @@
 // Pin and timing configuration — ESP32-WROOM-32 DevKit (38-pin or 30-pin).
-// Wiring for each pin is in docs/WIRING.md (Theory D pin map).
+// Wiring for each pin is in docs/WIRING.md (confirmed pins, 2026-12-09).
 #pragma once
 #include <stdint.h>
 
 // ---- M-Bus interface (through the transistor level shifter) ----
-// RX: radio PACKOUT B (13-pin B2) -> Q2 -> GPIO34. Inverted: GPIO HIGH = bus LOW.
+// RX: radio PACKOUT B (13-pin B4, back-of-board view) -> Q2 -> GPIO34. Inverted: GPIO HIGH = bus LOW.
 constexpr int PIN_MBUS_RX = 34;   // input-only pin; external 10k pull-up to 3V3
-// TX: GPIO27 -> Q1 -> radio PACKIN B (13-pin B3). GPIO HIGH = pull bus LOW.
+// TX: GPIO27 -> Q1 -> radio PACKIN B (13-pin B3, back-of-board view). GPIO HIGH = pull bus LOW.
 constexpr int PIN_MBUS_TX = 27;
 
 // ---- I2S to PCM5102A DAC ----

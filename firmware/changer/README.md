@@ -5,7 +5,7 @@ port, answers the radio as an **Alpine M-Bus** CD changer, and plays phone audio
 over Bluetooth. Radio buttons (track up/down, play) control the phone.
 
 **Status:** untested on a CM5908. The protocol table is built from an Alpine
-7525R log (picohari) and Olstyle's packet layouts. The pin map is Theory D.
+7525R log (picohari) and Olstyle's packet layouts. The pin map uses the pins confirmed on 2026-12-09 (see docs/WIRING.md).
 The firmware starts in **listen-only** mode so the first power-up just records
 what the CM5908 actually sends.
 
