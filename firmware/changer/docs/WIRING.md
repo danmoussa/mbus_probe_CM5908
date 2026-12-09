@@ -101,8 +101,9 @@ Switching point ≈ 3.7 V on the bus. Input load ≈ 57 kΩ (barely touches the 
                  [R9 47k]          Q1 emitter ─► GND
                      │             Q1 collector ──[R10 100Ω]──► B3
                     GND
-                                   (R11 10k from B3 to switched 12 V — DO NOT FIT
-                                    unless the bus idles low or edges look slow)
+                                   (R11 1.8k from B3 to switched 12 V — NOT FITTED at
+                                    first. A real changer pulls the bus up with 1.8k
+                                    (Hohensohn). Fit it if the radio ignores us.)
 ```
 
 GPIO27 HIGH → Q1 on → bus pulled low (open collector: we only ever pull down,
@@ -152,7 +153,7 @@ XSMT → wire to GPIO21 (open the XSMT pad bridge if fitted).
 | R4, R5, R9 | 47 kΩ | 3 | |
 | R8 | 4.7 kΩ | 1 | |
 | R10 | 100 Ω | 1 | |
-| R11 | 10 kΩ | 1 | Optional, not fitted |
+| R11 | 1.8 kΩ | 1 | Optional changer-side pull-up, not fitted at first |
 | R12, R13 | 470 Ω | 2 | |
 | C1 | 100 µF / 35 V electrolytic | 1 | |
 | C2 | 100 nF ceramic | 1 | |
