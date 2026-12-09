@@ -121,6 +121,23 @@ static void testChanger() {
   Output o6;
   ch.onRadioPacket(Packet::withChecksum("1F0"), o6);
   CHECK(o6.unknown);
+
+  Output o7;  // Stop 11140
+  ch.onRadioPacket(Packet::withChecksum("11140"), o7);
+  CHECK(o7.event == Event::Stop && !o7.unknown);
+
+  Output o8;  // FF start: recognised, ignored
+  ch.onRadioPacket(Packet::withChecksum("11105"), o8);
+  CHECK(o8.event == Event::None && !o8.unknown && o8.replyCount == 0);
+
+  Output o9;  // Repeat all: recognised, ignored
+  ch.onRadioPacket(Packet::withChecksum("11480000"), o9);
+  CHECK(!o9.unknown && o9.replyCount == 0);
+
+  Output o10;  // Pause -> paused status 993
+  ch.onRadioPacket(Packet::withChecksum("11102"), o10);
+  CHECK(o10.event == Event::Pause && o10.replyCount == 1);
+  CHECK(o10.replies[0].startsWith("993"));
 }
 
 int main() {

@@ -55,9 +55,10 @@ Commands: `s 18` sends body `18` with checksum added; `l` toggles listen-only.
 | Bit 0 ≈ 0.6 ms low, bit 1 ≈ 1.8 ms low, 3 ms period | picohari README, Olstyle | 85% |
 | Checksum = XOR of nibbles + 1, mod 16 | picohari, Olstyle; all 7525R log packets pass | 90% |
 | Ping 18A → 982 | picohari | 85% |
-| Power-up replies (199, 11182, 11140 bursts) | 7525R log replay | unverified on CM5908 |
-| Play 11101, Off 11142 | Olstyle constants | unverified |
-| Select 113 d tt | **assumed** | verify on capture |
+| Radio commands: Play 11101, Pause 11102, Stop 11140, Resume 11181/11182, FF/REW 11105/11109, Repeat/Scan/Mix 114xxxxx | picohari message table (7525R) | unverified on CM5908 |
+| Select 113 d tt ff | picohari message table | unverified on CM5908 |
+| Off 11142 | Olstyle constant | unverified |
+| FF/REW, repeat, scan, mix | recognised, deliberately ignored (no phone action) | — |
 | Playing status 994 tt 0 1 mm ss 000 1, Changing 9B9 d tt 0000 1 | Olstyle layouts | unverified |
 
 ## Licensing note (for a product)

@@ -14,9 +14,15 @@ Packet changingReply(uint8_t disc, uint8_t track) {
 }
 
 Packet playingReply(uint8_t track, uint16_t seconds) {
+  return statusReply(4, track, seconds);
+}
+
+// 99 s tt ii mm ss ff 0 f  (s: 1 preparing, 2 stopped, 3 paused, 4 playing,
+// 5 spin-up, 6 FF, 7 REW). Index fixed at 01, flags 00 / 1.
+Packet statusReply(uint8_t state, uint8_t track, uint16_t seconds) {
   uint8_t mm = (uint8_t)((seconds / 60) % 100);
   uint8_t ss = (uint8_t)(seconds % 60);
-  const uint8_t b[] = {9, 9, 4, toBcdTens(track), toBcdUnits(track), 0, 1,
+  const uint8_t b[] = {9, 9, (uint8_t)(state & 0xF), toBcdTens(track), toBcdUnits(track), 0, 1,
                        toBcdTens(mm), toBcdUnits(mm), toBcdTens(ss),
                        toBcdUnits(ss), 0, 0, 0, 1};
   return Packet::fromBody(b, sizeof(b));
@@ -24,55 +30,81 @@ Packet playingReply(uint8_t track, uint16_t seconds) {
 
 // ---------------------------------------------------------------------------
 // protocol_table: radio packet -> changer behaviour.
-// Power-up replies are replayed from picohari protocol_logs.txt (7525R).
+// Patterns: picohari message table (include/mbus.h, Alpine 7525R) — facts only,
+// implementation is original. Power-up replies replayed from picohari logs.
+// NONE verified on the CM5908 yet.
 // ---------------------------------------------------------------------------
 void Changer::onRadioPacket(const Packet& p, Output& out) {
   if (!p.valid() || !p.fromRadio()) return;
+  const size_t len = p.bodyLen();
 
-  // Ping: radio 18A -> changer 982. (picohari README, 85%)
-  if (p.bodyLen() == 2 && p.startsWith("18")) {
+  // Ping 18 -> Ping OK 98.
+  if (len == 2 && p.startsWith("18")) {
     out.add(pingReply());
     return;
   }
-  // Wake/identify: radio 199 -> changer 9F000061. (7525R log, unverified)
-  if (p.bodyLen() == 2 && p.startsWith("19")) {
+  // Info request 19 -> Ack/Wait 9F0000f (log shows f = 6).
+  if (len == 2 && p.startsWith("19")) {
     out.add(Packet::withChecksum("9F00006"));
     return;
   }
-  // 11182 -> 9C3019900000. (7525R log, meaning unknown, unverified)
-  if (p.startsWith("1118")) {
-    out.add(Packet::withChecksum("9C3019900000"));
-    return;
-  }
-  // 11140: power-up status request -> full status burst (7525R log).
-  if (p.bodyLen() == 5 && p.startsWith("11140")) {
-    out.add(Packet::withChecksum("9A0000000000"));
-    out.add(Packet::withChecksum("9D00000000"));
-    out.add(changingReply(disc_, track_));
-    out.add(playingReply(track_, seconds_));
-    return;
-  }
-  // Off / shutdown: 11142 (Olstyle "OFF", unverified).
-  if (p.startsWith("11142")) {
-    active_ = false;
-    out.event = Event::Pause;
-    return;
-  }
-  // Play: 11101 (Olstyle "Play", unverified).
-  if (p.startsWith("11101")) {
+  // Play 11101.
+  if (len == 5 && p.startsWith("11101")) {
     active_ = true;
     out.event = Event::Play;
     out.add(changingReply(disc_, track_));
     out.add(playingReply(track_, seconds_));
     return;
   }
-  // Pause: 11102 (assumed from Play pattern, unverified).
-  if (p.startsWith("11102")) {
+  // Pause 11102 -> Paused status (993).
+  if (len == 5 && p.startsWith("11102")) {
+    out.event = Event::Pause;
+    out.add(statusReply(3, track_, seconds_));
+    return;
+  }
+  // Stop 11140 -> power-up/stop status burst from the 7525R log.
+  if (len == 5 && p.startsWith("11140")) {
+    out.event = Event::Stop;
+    out.add(Packet::withChecksum("9A0000000000"));
+    out.add(Packet::withChecksum("9D00000000"));
+    out.add(changingReply(disc_, track_));
+    out.add(statusReply(2, track_, seconds_));
+    return;
+  }
+  // Resume playing 11181.
+  if (len == 5 && p.startsWith("11181")) {
+    active_ = true;
+    out.event = Event::Play;
+    out.add(changingReply(disc_, track_));
+    out.add(playingReply(track_, seconds_));
+    return;
+  }
+  // Resume paused 11182 -> disc status (reply from the 7525R log).
+  if (len == 5 && p.startsWith("11182")) {
+    active_ = true;
+    out.add(Packet::withChecksum("9C3019900000"));
+    return;
+  }
+  // Off 11142 (Olstyle "OFF"; not in picohari's table).
+  if (p.startsWith("11142")) {
+    active_ = false;
     out.event = Event::Pause;
     return;
   }
-  // Select disc/track: 113 d t t ... (ASSUMED layout, verify on capture).
-  if (p.startsWith("113") && p.bodyLen() >= 6) {
+  // FF/REW start (11105, 11109, 11106, 1110A) and scan stop (11150):
+  // recognised, deliberately ignored (no seek on the phone).
+  if (len == 5 && (p.startsWith("11105") || p.startsWith("11109") ||
+                   p.startsWith("11106") || p.startsWith("1110A") ||
+                   p.startsWith("11150"))) {
+    return;
+  }
+  // Repeat off/one/all, scan, mix: 114xxxxx. Recognised, no reply
+  // (picohari's emulator doesn't reply to these either).
+  if (len == 8 && p.startsWith("114")) {
+    return;
+  }
+  // Select 113 d tt ff (layout confirmed by picohari's table).
+  if (len >= 6 && p.startsWith("113")) {
     active_ = true;
     uint8_t d = p.n[3];
     uint8_t t = (uint8_t)(p.n[4] * 10 + p.n[5]);
