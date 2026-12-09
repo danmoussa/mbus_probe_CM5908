@@ -90,6 +90,10 @@ nothing to them; tape or heat-shrink each wire end.
                                          └──[R7 10k]── 3V3
 ```
 
+Alternative (Hohensohn's own input): bus → 10k → MCU pin, with a zener to GND.
+He used 4.7 V for 5 V logic — for the ESP32 it would have to be a 3.3 V zener.
+Our transistor version avoids zener tolerance problems at 3.3 V.
+
 Bus idle (~10 V) → Q2 on → GPIO34 LOW. Bus pulled low → Q2 off → GPIO34 HIGH.
 Switching point ≈ 3.7 V on the bus. Input load ≈ 57 kΩ (barely touches the bus).
 
@@ -101,9 +105,10 @@ Switching point ≈ 3.7 V on the bus. Input load ≈ 57 kΩ (barely touches the 
                  [R9 47k]          Q1 emitter ─► GND
                      │             Q1 collector ──[R10 100Ω]──► B3
                     GND
-                                   (R11 1.8k from B3 to switched 12 V — NOT FITTED at
-                                    first. A real changer pulls the bus up with 1.8k
-                                    (Hohensohn). Fit it if the radio ignores us.)
+                                   (R11 2.2k from B3 to switched 12 V — NOT FITTED at
+                                    first. Hohensohn's interface pulls the bus up with
+                                    2.2k to +12 V (text: ~1.8k at each end). Fit it if
+                                    the radio ignores us.)
 ```
 
 GPIO27 HIGH → Q1 on → bus pulled low (open collector: we only ever pull down,
@@ -153,7 +158,7 @@ XSMT → wire to GPIO21 (open the XSMT pad bridge if fitted).
 | R4, R5, R9 | 47 kΩ | 3 | |
 | R8 | 4.7 kΩ | 1 | |
 | R10 | 100 Ω | 1 | |
-| R11 | 1.8 kΩ | 1 | Optional changer-side pull-up, not fitted at first |
+| R11 | 2.2 kΩ | 1 | Optional changer-side pull-up to 12 V (Hohensohn), not fitted at first |
 | R12, R13 | 470 Ω | 2 | |
 | C1 | 100 µF / 35 V electrolytic | 1 | |
 | C2 | 100 nF ceramic | 1 | |

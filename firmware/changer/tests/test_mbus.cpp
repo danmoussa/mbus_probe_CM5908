@@ -29,7 +29,13 @@ static void testLogFixtures() {
   const char* log[] = {"199",           "9F000061",     "11182C",
                        "9C30199000008", "111406",       "9A00000000004",
                        "9D000000005",   "9B93000000A3", "99200010000000AA",
-                       "18A",           "982"};
+                       "18A",           "982",
+                       // Hohensohn labelled log (9294 radio + 5952 changer)
+                       "111406", "992000000000009C", "111819", "9B910000001C",
+                       "9C101999999FB", "111011", "994000000000009E",
+                       "9940000000000016", "9940100000000015", "9B910100001B",
+                       "9940200000000018", "113200101", "9B920010001A",
+                       "9B9200000019", "113300102"};
   for (const char* s : log) {
     Packet p;
     CHECK(Packet::fromHex(s, p));
@@ -49,7 +55,13 @@ static void testBuilders() {
   CHECK(c.startsWith("9B9101"));
   Packet pl = playingReply(12, 125);  // track 12, 2:05
   CHECK(pl.valid());
-  CHECK(pl.startsWith("99412010205"));
+  CHECK(pl.startsWith("99412000205"));
+  // Exact matches with a real Alpine 5952 changer (Hohensohn labelled log).
+  CHECK(hex(changingReply(1, 1)) == "9B910100001B");
+  CHECK(hex(changingReply(1, 0)) == "9B910000001C");
+  CHECK(hex(playingReply(1, 0)) == "9940100000000015");
+  CHECK(hex(playingReply(2, 0)) == "9940200000000018");
+  CHECK(hex(discStatusReply(1)) == "9C101999999FB");
 }
 
 // Feed ideal and jittered pulses for "18A" into the decoder.

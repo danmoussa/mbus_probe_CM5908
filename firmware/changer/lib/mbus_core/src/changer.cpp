@@ -7,6 +7,13 @@ uint8_t toBcdUnits(uint8_t v) { return (uint8_t)(v % 10); }
 
 Packet pingReply() { return Packet::withChecksum("98"); }
 
+// Disc status 9C d 01 99 99 99 F — real changer sends this between Changing
+// and Playing (Hohensohn log: "9C101999999FB" = disc 1).
+Packet discStatusReply(uint8_t disc) {
+  const uint8_t b[] = {9, 0xC, (uint8_t)(disc & 0xF), 0, 1, 9, 9, 9, 9, 9, 9, 0xF};
+  return Packet::fromBody(b, sizeof(b));
+}
+
 Packet changingReply(uint8_t disc, uint8_t track) {
   const uint8_t b[] = {9, 0xB, 9, (uint8_t)(disc & 0xF), toBcdTens(track),
                        toBcdUnits(track), 0, 0, 0, 0, 1};
@@ -17,12 +24,13 @@ Packet playingReply(uint8_t track, uint16_t seconds) {
   return statusReply(4, track, seconds);
 }
 
-// 99 s tt ii mm ss ff 0 f  (s: 1 preparing, 2 stopped, 3 paused, 4 playing,
-// 5 spin-up, 6 FF, 7 REW). Index fixed at 01, flags 00 / 1.
+// 99 s tt ii mm ss fff f  (s: 1 preparing, 2 stopped, 3 paused, 4 playing,
+// 5 spin-up, 6 FF, 7 REW). Index 00, flags 0001 — matches a real Alpine 5952
+// changer in Hohensohn's labelled log ("9940100000000015" = track 01, 00:00).
 Packet statusReply(uint8_t state, uint8_t track, uint16_t seconds) {
   uint8_t mm = (uint8_t)((seconds / 60) % 100);
   uint8_t ss = (uint8_t)(seconds % 60);
-  const uint8_t b[] = {9, 9, (uint8_t)(state & 0xF), toBcdTens(track), toBcdUnits(track), 0, 1,
+  const uint8_t b[] = {9, 9, (uint8_t)(state & 0xF), toBcdTens(track), toBcdUnits(track), 0, 0,
                        toBcdTens(mm), toBcdUnits(mm), toBcdTens(ss),
                        toBcdUnits(ss), 0, 0, 0, 1};
   return Packet::fromBody(b, sizeof(b));
@@ -53,6 +61,7 @@ void Changer::onRadioPacket(const Packet& p, Output& out) {
     active_ = true;
     out.event = Event::Play;
     out.add(changingReply(disc_, track_));
+    out.add(discStatusReply(disc_));
     out.add(playingReply(track_, seconds_));
     return;
   }
@@ -76,6 +85,7 @@ void Changer::onRadioPacket(const Packet& p, Output& out) {
     active_ = true;
     out.event = Event::Play;
     out.add(changingReply(disc_, track_));
+    out.add(discStatusReply(disc_));
     out.add(playingReply(track_, seconds_));
     return;
   }

@@ -27,8 +27,9 @@ struct Output {
 
 // Packet builders (layouts from Olstyle MBus; unverified on CM5908).
 Packet pingReply();                                   // 98 + chk
+Packet discStatusReply(uint8_t disc);                 // 9C d 01 999999 F
 Packet changingReply(uint8_t disc, uint8_t track);    // 9B9 d tt 0000 1
-Packet playingReply(uint8_t track, uint16_t seconds); // 994 tt 01 mm ss 00 0 1
+Packet playingReply(uint8_t track, uint16_t seconds); // 994 tt 00 mm ss 0001
 Packet statusReply(uint8_t state, uint8_t track, uint16_t seconds); // 99s ...
 uint8_t toBcdTens(uint8_t v);
 uint8_t toBcdUnits(uint8_t v);
