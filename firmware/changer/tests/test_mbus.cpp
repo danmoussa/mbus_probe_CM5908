@@ -126,9 +126,14 @@ static void testChanger() {
   ch.onRadioPacket(Packet::withChecksum("11140"), o7);
   CHECK(o7.event == Event::Stop && !o7.unknown);
 
-  Output o8;  // FF start: recognised, ignored
+  Output o8;  // FF -> Next
+  uint8_t before = ch.track();
   ch.onRadioPacket(Packet::withChecksum("11105"), o8);
-  CHECK(o8.event == Event::None && !o8.unknown && o8.replyCount == 0);
+  CHECK(o8.event == Event::Next && ch.track() == before + 1);
+
+  Output o8b;  // REW -> Prev
+  ch.onRadioPacket(Packet::withChecksum("11109"), o8b);
+  CHECK(o8b.event == Event::Prev && ch.track() == before);
 
   Output o9;  // Repeat all: recognised, ignored
   ch.onRadioPacket(Packet::withChecksum("11480000"), o9);

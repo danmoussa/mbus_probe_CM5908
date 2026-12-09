@@ -91,13 +91,22 @@ void Changer::onRadioPacket(const Packet& p, Output& out) {
     out.event = Event::Pause;
     return;
   }
-  // FF/REW start (11105, 11109, 11106, 1110A) and scan stop (11150):
-  // recognised, deliberately ignored (no seek on the phone).
-  if (len == 5 && (p.startsWith("11105") || p.startsWith("11109") ||
-                   p.startsWith("11106") || p.startsWith("1110A") ||
-                   p.startsWith("11150"))) {
+  // FF start (11105 playing, 11106 paused) -> Next track on the phone.
+  if (len == 5 && (p.startsWith("11105") || p.startsWith("11106"))) {
+    active_ = true;
+    selectTrack(track_ < 99 ? (uint8_t)(track_ + 1) : 1, out);
+    out.event = Event::Next;
     return;
   }
+  // REW start (11109 playing, 1110A paused) -> Previous track on the phone.
+  if (len == 5 && (p.startsWith("11109") || p.startsWith("1110A"))) {
+    active_ = true;
+    selectTrack(track_ > 1 ? (uint8_t)(track_ - 1) : 1, out);
+    out.event = Event::Prev;
+    return;
+  }
+  // Scan stop 11150: recognised, ignored.
+  if (len == 5 && p.startsWith("11150")) return;
   // Repeat off/one/all, scan, mix: 114xxxxx. Recognised, no reply
   // (picohari's emulator doesn't reply to these either).
   if (len == 8 && p.startsWith("114")) {

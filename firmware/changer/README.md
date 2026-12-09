@@ -58,7 +58,8 @@ Commands: `s 18` sends body `18` with checksum added; `l` toggles listen-only.
 | Radio commands: Play 11101, Pause 11102, Stop 11140, Resume 11181/11182, FF/REW 11105/11109, Repeat/Scan/Mix 114xxxxx | picohari message table (7525R) | unverified on CM5908 |
 | Select 113 d tt ff | picohari message table | unverified on CM5908 |
 | Off 11142 | Olstyle constant | unverified |
-| FF/REW, repeat, scan, mix | recognised, deliberately ignored (no phone action) | — |
+| FF / REW | mapped to Next / Previous track on the phone | — |
+| Repeat, scan, mix | recognised, ignored | — |
 | Playing status 994 tt 0 1 mm ss 000 1, Changing 9B9 d tt 0000 1 | Olstyle layouts | unverified |
 
 ## Licensing note (for a product)
