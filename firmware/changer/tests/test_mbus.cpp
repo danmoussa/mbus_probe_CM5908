@@ -151,6 +151,10 @@ static void testChanger() {
   ch.onRadioPacket(Packet::withChecksum("11480000"), o9);
   CHECK(!o9.unknown && o9.replyCount == 0);
 
+  Output o11;  // Disc 2 button (track 00): replies, no phone action
+  ch.onRadioPacket(Packet::withChecksum("11320010"), o11);
+  CHECK(o11.event == Event::None && o11.replyCount == 2 && ch.disc() == 2);
+
   Output o10;  // Pause -> paused status 993
   ch.onRadioPacket(Packet::withChecksum("11102"), o10);
   CHECK(o10.event == Event::Pause && o10.replyCount == 1);

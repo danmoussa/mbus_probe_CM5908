@@ -128,7 +128,14 @@ void Changer::onRadioPacket(const Packet& p, Output& out) {
     uint8_t d = p.n[3];
     uint8_t t = (uint8_t)(p.n[4] * 10 + p.n[5]);
     if (d >= 1 && d <= 9) disc_ = d;
-    if (t >= 1 && t <= 99) selectTrack(t, out);
+    if (t >= 1 && t <= 99) {
+      selectTrack(t, out);
+    } else {
+      // Disc button: track 00. Real changer answers Changing -> Playing
+      // (Hohensohn log). No phone action.
+      out.add(changingReply(disc_, track_));
+      out.add(playingReply(track_, seconds_));
+    }
     return;
   }
   out.unknown = true;
