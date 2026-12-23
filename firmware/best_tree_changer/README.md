@@ -7,8 +7,10 @@ into the changer audio pins.
 
 | Build | Who plays the music | Transistors and resistors | Radio's next / previous | Guide |
 |---|---|---|---|---|
-| **Short (default)** | A DROK Bluetooth board | 2 and 7, wide value ranges | Shown in the log only | [BUILD.md](BUILD.md) |
+| **Short (default)** | A DROK Bluetooth board | 2 and 7 | Shown in the log only | [BUILD.md](BUILD.md) |
 | Full | The ESP32 and a PCM5102A board | 6 and 24 | Control the phone | [BUILD_FULL.md](BUILD_FULL.md) |
+
+Every resistor in both builds is a value from the BOJACK 50-value kit.
 
 `SHORT_BUILD` at the top of `best_tree_changer.ino` picks one: `1` short, `0` full.
 **The rest of this page describes the full build.** The short build is the same talk and
@@ -102,14 +104,14 @@ plays, which would short the board's 3.3 V. The DAC then simply stays un-muted.
 **Bus line (build five, one per wire, pins 1 to 5)**
 
 ```
-bus wire --[20k]--+-- base    2N3904    emitter --- GND
+bus wire --[47k]--+-- base    2N3904    emitter --- GND
                   |
-                [10k]         collector --+--[4.7k]-- 3V3
+                [22k]         collector --+--[4.7k]-- 3V3
                   |                       |
                  GND                      +---------- GPIO
 ```
 
-The bus only touches a 20k resistor. A bus "high" above about 2 V turns the
+The bus only touches a 47k resistor, so the box barely loads the radio's wire. A bus "high" above about 2 V turns the
 transistor on and pulls the GPIO low, so the signal arrives inverted and the code
 flips it back. The same circuit works for a 5 V or a 12 V line, so a mislabeled
 wire will not destroy the ESP32. 2N3904, flat side toward you, legs down: **E B C**.
@@ -119,14 +121,15 @@ wire will not destroy the ESP32. 2N3904, flat side toward you, legs down: **E B 
 ```
 GPIO27 --[4.7k]--+-- base    2N3904    emitter --- GND
                  |
-               [10k]         collector --[220]--- pin 2
+               [10k]         collector --[100]--- pin 2
                  |
                 GND
 ```
 
 GPIO27 high turns the transistor on, which pulls pin 2 low. GPIO27 low lets go and
 the radio's own pull-up lifts the wire again. The 10k keeps the transistor off while
-the ESP32 boots. The 220 Ω limits the current if the wire is not what we think.
+the ESP32 boots. The 100 Ω limits the current if the wire is not what we think, and is
+low enough to pull the wire down to about 0.6 V.
 
 **12 V sensing (build two, pins 12 and 13)**
 
@@ -158,11 +161,11 @@ at about 25% volume.
 | ESP32 DevKit (WROOM) | 1 | Runs the code. Only the classic ESP32 can receive Bluetooth music; S3, C3 and C6 cannot |
 | 13-pin cable, male plug one end, bare wires the other | 1 | Reaches the radio's changer port. Must pass the short test in section 6 |
 | 2N3904 transistor | 6 | Five listen, one per bus line, isolating the ESP32 from bus voltage. One talks on pin 2 |
-| 20k resistor | 5 | Limits current from the bus into each transistor, and keeps the load on the bus light |
-| 10k resistor | 8 | Six hold a transistor off when nothing drives it; two are divider bottoms |
+| 47k resistor | 7 | Five sit between the bus and the listening transistors, limiting current and keeping the load on the bus light. Two are divider tops for pins 12 and 13 |
+| 22k resistor | 5 | Hold a listening transistor off when its line is low or unplugged |
+| 10k resistor | 3 | One holds the talk transistor off; two are divider bottoms |
 | 4.7k resistor | 6 | Five pull a GPIO up to 3.3 V when its transistor is off; one feeds the talk transistor |
-| 220 Ω resistor | 1 | Limits current in the talk stage |
-| 47k resistor | 2 | Divider tops for pins 12 and 13 |
+| 100 Ω resistor | 1 | Limits current in the talk stage |
 | 470 Ω resistor | 2 | Protects the audio output against a short |
 | PCM5102A DAC board | 1 | Turns the ESP32's digital audio into line-level sound |
 | 1:1 600 Ω audio transformer | 2 | Passes music while keeping the two grounds apart. A stereo ground-loop isolator does the same job |
@@ -271,7 +274,7 @@ the phone. The short build prints `RADIO BUTTON: next` instead.
 | Announcing before the radio asks | An addition. Real changers in the logs mostly answer |
 | Clocked message bytes | From a different BMW radio (Philips PH7850), [Maakbaas](https://maakbaas.com/logs/from-idea-to-prototype/). Hints only |
 | Bus voltage, clock speed, clock edge | Unknown. Steps 3 and 5 measure them |
-| Resistor ranges in BUILD.md | Calculated for bus pull-ups of 5 to 12 V, not measured |
+| Resistor values | Calculated for bus pull-ups of 5 to 12 V, from −20 to 70 °C. Not measured |
 | Code logic, both builds | Tested on a computer against a simulated radio |
 | ESP32 build | Not yet compiled for or run on a real board |
 

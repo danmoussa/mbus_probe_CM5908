@@ -29,25 +29,28 @@ Bluetooth board plays the music from your phone.
 If your DROK has **speaker screw terminals**, it is an amplifier. Do not connect that
 kind to the radio.
 
-## Pick your resistors
+## Get these resistors out of the BOJACK kit
 
-The exact value does not matter. **Anything in the range works.**
+One resistor per spot. Nothing to combine.
 
-| Name | Any value from this range | Best if you have it | If you only have 1k and 10k |
+| Name | Value | How many | Stripes, in order |
 |---|---|---|---|
-| R1 | 20k to 100k | 20k or 22k | Two 10k in a row |
-| R2 | A half to a third of R1 | 10k | One 10k |
-| R3 | 1k to 10k | 4.7k | One 1k |
-| R4 | Same as R3, up to 100k | 10k | One 10k |
-| R5 | 100 Ω to 250 Ω | 100 Ω to 220 Ω | Four 1k side by side |
-| R6 (two of them) | 470 Ω to 4.7k, both the same | 470 Ω or 1k | One 1k each |
+| R1 | 47k | 1 | Yellow, purple, black, **red**, brown |
+| R2 | 22k | 1 | Red, red, black, red, brown |
+| R3 | 4.7k | 1 | Yellow, purple, black, **brown**, brown |
+| R4 | 10k | 1 | Brown, black, black, red, brown |
+| R5 | 100 Ω | 1 | Brown, black, black, black, brown |
+| R6 | 470 Ω | 2 | Yellow, purple, black, **black**, brown |
+| Test | 10k | 1 | Brown, black, black, red, brown |
 
-- **In a row** adds up: 10k then 10k makes 20k.
-- **Side by side** divides: four 1k together make 250 Ω.
-- Check each one with the multimeter first. Resistors have no direction.
+- **47k, 4.7k and 470 Ω look alike.** Check the 4th stripe: red is 47k, brown is 4.7k,
+  black is 470 Ω.
+- **10k and 120 Ω have the same stripes in opposite order.** Check your 10k with the
+  multimeter.
+- Resistors have no direction. Either way round is fine.
 
-The 1k and 10k list needs 7 of the 1k and 4 of the 10k, plus one spare of either for
-the test in step 4.
+Lost one? These also work: R1 20k to 100k, R2 a half to a third of R1, R3 1k to 10k,
+R4 same as R3 up to 100k, R5 100 to 250 Ω, R6 470 Ω to 4.7k (both the same).
 
 **Transistors do have a direction.** Flat side facing you, legs down: **E, B, C**.
 
@@ -68,30 +71,30 @@ line for GND.
 
 Hear music? Unplug it all and go on.
 
-- [ ] AUX OUT left to R6, other end to car pin 11 (white)
-- [ ] AUX OUT right to the other R6, other end to car pin 10 (red)
+- [ ] AUX OUT left to R6 (470 Ω), other end to car pin 11 (white)
+- [ ] AUX OUT right to the other R6 (470 Ω), other end to car pin 10 (red)
 - [ ] AUX OUT ground to car pin 8 (braid of the gray 2-wire bundle)
 
 ## Step 2. Ear
 
 - [ ] Leg E to GND
-- [ ] Leg B to R1, other end to car pin 2 (yellow, 5-wire bundle)
-- [ ] Leg B also to R2, other end to GND
+- [ ] Leg B to R1 (47k), other end to car pin 2 (yellow, 5-wire bundle)
+- [ ] Leg B also to R2 (22k), other end to GND
 - [ ] Leg C straight to GPIO19 (printed D19 on some boards)
 
 ## Step 3. Mouth
 
 - [ ] Leg E to GND
-- [ ] Leg B to R3, other end to GPIO27 (or D27)
-- [ ] Leg B also to R4, other end to GND
-- [ ] Leg C to R5, other end to car pin 2, the same wire as the ear
+- [ ] Leg B to R3 (4.7k), other end to GPIO27 (or D27)
+- [ ] Leg B also to R4 (10k), other end to GND
+- [ ] Leg C to R5 (100 Ω), other end to car pin 2, the same wire as the ear
 
 ## Step 4. Test it without the radio
 
 This proves your resistors are good before the radio is involved.
 
-- [ ] Put a 10k (anything from 1k to 10k is fine) from the car pin 2 wire to the
-      ESP32's 5V pin (printed VIN on some boards)
+- [ ] Put the spare 10k from the car pin 2 wire to the ESP32's 5V pin (printed VIN on
+      some boards)
 - [ ] Plug in the USB and load the code:
 
 ```bash

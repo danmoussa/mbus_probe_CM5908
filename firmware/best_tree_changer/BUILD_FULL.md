@@ -28,12 +28,12 @@ then plays music from your phone.
 | 13-pin cable: male plug for the radio, bare wires on the other end | 1 | Connects the box to the radio |
 | 2N3904 transistor | 6 | 5 ears and 1 mouth |
 | 1:1 600 Ω audio transformer | 2 | Passes music, blocks buzz |
-| Resistor 220 Ω | 1 | Protects the mouth |
+| Resistor 100 Ω | 1 | Protects the mouth |
 | Resistor 470 Ω | 2 | Protects the music wires |
 | Resistor 4.7k | 6 | 5 for ears, 1 for the mouth |
-| Resistor 10k | 8 | 5 for ears, 1 for the mouth, 2 for voltage eyes |
-| Resistor 20k | 5 | 1 for each ear |
-| Resistor 47k | 2 | 1 for each voltage eye |
+| Resistor 10k | 3 | 1 for the mouth, 2 for voltage eyes |
+| Resistor 22k | 5 | 1 for each ear |
+| Resistor 47k | 7 | 5 for ears, 2 for voltage eyes |
 | Full-size breadboard | 2 | Holds everything, no soldering |
 | Jumper wires | 1 pack | The connections |
 | USB cable (data, not charge-only) | 1 | Power and messages |
@@ -44,6 +44,9 @@ then plays music from your phone.
 
 **Cable colors:** the wire colors in this guide are the BMW cable's. If your cable has
 other colors, go by **pin number**, never by color.
+
+**All of these are in the BOJACK kit.** The stripes for each value are in the table in
+[BUILD.md](BUILD.md).
 
 **Resistors have no direction.** Either way round is fine. Check each one with the
 multimeter before you use it.
@@ -89,8 +92,8 @@ the USB and go on. No music? Fix this first.
 For each ear:
 
 - [ ] Leg E to GND
-- [ ] Leg B to a 20k resistor, other end to the car wire
-- [ ] Leg B also to a 10k resistor, other end to GND
+- [ ] Leg B to a 47k resistor, other end to the car wire
+- [ ] Leg B also to a 22k resistor, other end to GND
 - [ ] Leg C to the ESP32 pin
 - [ ] Leg C also to a 4.7k resistor, other end to **3V3** (not 5V)
 
@@ -107,7 +110,7 @@ For each ear:
 - [ ] Leg E to GND
 - [ ] Leg B to a 4.7k resistor, other end to GPIO27
 - [ ] Leg B also to a 10k resistor, other end to GND
-- [ ] Leg C to the 220 Ω resistor, other end to car pin 2 (yellow, same wire as ear 2)
+- [ ] Leg C to the 100 Ω resistor, other end to car pin 2 (yellow, same wire as ear 2)
 
 ## Step 4. Voltage eyes (build 2)
 

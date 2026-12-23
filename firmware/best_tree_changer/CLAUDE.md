@@ -5,8 +5,9 @@
 - Two builds, set by `SHORT_BUILD` in the sketch. **1 is the default and what the owner is
   building:** a DROK Bluetooth board plays the music, the ESP32 only listens and talks on pin 2
   (`BUILD.md`). 0 is the ESP32 + PCM5102A version with five listeners (`BUILD_FULL.md`).
-- The owner is using substitute resistor values. The allowed ranges are in `BUILD.md`. The `test`
-  serial command checks the ear and mouth with no radio connected; use it first when debugging.
+- The owner's resistors are the BOJACK 50-value 1% kit. Both builds use only values from it: 47k, 22k,
+  4.7k, 10k, 100 and 470 ohm. The kit has no 20k. Only suggest values that are in the kit.
+- The `test` serial command checks the ear and mouth with no radio connected; use it first when debugging.
 - Pin numbers here are "best tree": male pin tips, 1 = single pin at top, then 2-13 left to right.
   Older docs in this repo use other numbering. Do not mix them.
 - Best tree is the owner's decision for this project. Report measurements that disagree; do not re-argue it.
