@@ -33,7 +33,7 @@ from ordering parts to talking to the radio.
 
 | Path | What it is |
 |---|---|
-| `firmware/best_tree_changer/` | **Current build.** ESP32 changer signal + Bluetooth audio. Start with its [BUILD.md](firmware/best_tree_changer/BUILD.md). Uses its own pin numbering |
+| `firmware/best_tree_changer/` | **Current build.** All 13 wires: the radio's buttons control the phone, Bluetooth audio through a PCM5102A. Start with its [BUILD.md](firmware/best_tree_changer/BUILD.md). Uses its own pin numbering |
 | `firmware/mbus_probe/mbus_probe.ino` | ESP32 probe: 13-pin autoscan, single-pin scan, packet sniffer, ping responder |
 | `pulseview/alpine_mbus/` | sigrok / PulseView protocol decoder for M-Bus |
 | `tools/test_decoder.py` | Offline test of the decoder on a simulated capture |
