@@ -152,6 +152,9 @@ Type them in the message window (115200 baud).
 | `gap 300` | A five-wire message ends after 300 µs without a clock. Normally learned |
 | `lines on`, `lines off` | Print every change of BRXEN, BRST and BSRQ, or none |
 
+Using a logic analyzer as well? Clip it to the **ear pins** (3.3 V, upside down: high means the
+wire is low). Never to the car wires, which can carry 12 V.
+
 | Log shows | Meaning |
 |---|---|
 | `FIVE 06 01 26  radio: NEXT` | Five-wire bus, a button. `PHONE: next` follows |
