@@ -4,7 +4,7 @@
 std::string a2dpCalls; uint64_t HI=0; std::string TXB; uint32_t tl;
 #include <vector>
 #include "Arduino.h"
-uint32_t NOW=100000,GPIOREG=0xFFFFFFFF; std::string OUT; S Serial;
+uint32_t NOW=100000,GPIOREG=0xFFFFFFFF; std::string OUT; S Serial; void advance(uint32_t u){NOW+=u;}
 #include "../best_tree_changer.ino"
 void setp(int p,bool v){uint32_t o=GPIOREG; GPIOREG=!v?o|(1u<<p):o&~(1u<<p); if(o!=GPIOREG) onEdge();}
 bool mouthBroken=false,mouthStuck=false;
@@ -56,7 +56,7 @@ int main(){
  idle(2100000); EQ(txhex(),"9F000061982"); idle(1000000);EQ(txhex(),""); idle(1100000);EQ(txhex(),"9F000061982");
  radio("18A");EQ(txhex(),"982"); idle(5000000);EQ(txhex(),"");
  radio("199");EQ(txhex(),"9F000061"); radio("18B");EQ(txhex(),"");
- a2dpCalls.clear();LINK(true);radio("111011");{auto h=txhex(); if(h.find("9940100000000015")==std::string::npos){printf("FAIL play %s\n",h.c_str());fails++;}} PRESSED("> ","RADIO BUTTON: play");
+ a2dpCalls.clear();LINK(true);radio("111011");{auto h=txhex(); if(h.find("9940101000000016")==std::string::npos){printf("FAIL play %s\n",h.c_str());fails++;}} PRESSED("> ","RADIO BUTTON: play");
  idle(1100000);{auto h=txhex();if(h.substr(0,5)!="99401"){printf("FAIL tick %s\n",h.c_str());fails++;}} LINK(false);idle(1100000);idle(1100000);TXB.clear();
  radio("18A");EQ(txhex(),"982"); OUT.clear();radio("18A",PIN_RST);want("on pin 4");EQ(txhex(),"");
  Serial.in="tx off\n";idle(1);radio("18A");EQ(txhex(),"");want("would send 982");

@@ -10,6 +10,7 @@
 // Alpine M-Bus uses one data wire, which this puts on pin 2 (BDATA):
 //   - until the radio speaks, announce ourselves every 2 s (9F000061, then 982)
 //   - then answer it like a changer: ping 18A -> 982, play -> playing status, ...
+//   - when the radio goes away, go quiet and start announcing again
 // The ESP32 only ever pulls pin 2 low through a transistor, never high.
 // Pins 1, 3, 4 and 5 are listen only. Wiring and reasons are in README.md.
 //
@@ -33,7 +34,8 @@
 //
 // Clocked message names come from https://maakbaas.com/logs/from-idea-to-prototype/
 // (a different BMW radio, Philips PH7850). They are hints until a capture from
-// this radio confirms them. M-Bus replies are from Alpine 7525R and 5952 logs.
+// this radio confirms them. M-Bus replies follow recordings of a 7525R radio with a
+// 5960 changer (see mbus_core.h), not this radio.
 
 #ifndef SHORT_BUILD
 #define SHORT_BUILD 1
@@ -109,6 +111,7 @@ static mbus::Changer g_changer;
 static mbus::Decoder g_dec[5];          // one per bus line, to find where M-Bus lives
 static uint64_t g_lowStart[5] = {0};
 static uint64_t g_lastClockUs = 0, g_lastTalkEdgeUs = 0, g_lastAnnounceUs = 0;
+static uint64_t g_lastRadioUs = 0;      // last valid M-Bus message from the radio
 static int g_talkLine = 1;              // index into BUS_PINS: 1 = pin 2, BDATA
 static bool g_txOn = true, g_radioSeen = false;
 static uint32_t g_txCount = 0, g_txBlocked = 0;
@@ -284,12 +287,13 @@ static void announce() {
   if (sendPacket(mbus::Packet::withChecksum("9F00006"))) sendPacket(mbus::pingReply());
 }
 
-// Bench check of the ear and mouth, radio unplugged, 10k from the talk wire to 5V.
-// Proves substitute resistor values work before anything touches the radio.
+// Bench check of the ear and mouth, radio unplugged, 470 ohm from the talk wire to 5V.
+// 470 ohm pulls harder than the strongest radio pull-up we expect (12 V through 1.8k), so
+// a wrong resistor or a backwards mouth fails here. A weak pull-up like 10k lets them pass.
 static void selfTest() {
   const int pin = g_talkLine + 1;
   if (!talkWireHigh()) {
-    Serial.printf("TEST: the ear on pin %d hears LOW. Put a 10k from that wire to 5V and try again.\n"
+    Serial.printf("TEST: the ear on pin %d hears LOW. Put 470 ohm from that wire to 5V and try again.\n"
                   "      Still LOW? Check the ear: transistor legs E B C, and its two resistors.\n", pin);
     return;
   }
@@ -304,10 +308,11 @@ static void selfTest() {
   }
   if (deaf)
     Serial.printf("TEST FAIL: the mouth pulled pin %d low and the ear missed it %d of 20 times.\n"
-                  "      Check the mouth: transistor legs, GPIO27 wire, resistor to pin %d.\n", pin, deaf, pin);
+                  "      Check the mouth: transistor not backwards, GPIO27 wire, then its three\n"
+                  "      resistor values. Then check that the ear's leg C goes only to its GPIO.\n", pin, deaf);
   else if (stuck)
     Serial.printf("TEST FAIL: pin %d stayed low after the mouth let go, %d of 20 times.\n"
-                  "      Check the mouth transistor is not backwards.\n", pin, stuck);
+                  "      Look for an extra wire or a loose contact on that pin.\n", pin, stuck);
   else
     Serial.println("TEST PASS: the mouth talks and the ear hears it.");
 }
@@ -336,6 +341,7 @@ static void pollMbus(int line, uint64_t nowUs) {
     return;
   }
   g_radioSeen = true;
+  g_lastRadioUs = nowUs;
   mbus::Output out;
   g_changer.onRadioPacket(p, out);
   Serial.printf("MBUS RX %s%s\n", hex, out.unknown ? "  (not in table, please save this)" : "");
@@ -408,6 +414,7 @@ static void runCommand(const char* c) {
   } else if (sscanf(c, "line %lu", &v) == 1 && v >= 1 && v <= 5) {
     g_talkLine = (int)v - 1;
     g_radioSeen = false;
+    g_changer.radioGone();
     Serial.printf("M-Bus now on pin %lu\n", v);
   } else if (!strcmp(c, "tx on") || !strcmp(c, "tx off")) {
     g_txOn = !strcmp(c, "tx on");
@@ -455,7 +462,21 @@ void loop() {
 
   if (g_tail == g_head) {
     const uint64_t now = esp_timer_get_time();
-    for (int i = 0; i < 5; ++i) pollMbus(i, now);
+    // A message can only end while its wire is high. Checking during a low pulse would cut
+    // it short, because that pulse is not counted until it ends.
+    for (int i = 0; i < 5; ++i)
+      if (!g_lowStart[i]) pollMbus(i, now);
+
+    // The radio is gone when its wire stays low for a second (switched off or unplugged),
+    // or when it is silent for 10 s while not playing (an idle radio pings). During
+    // playback silence is normal. Then start over and announce again.
+    const bool wireDead = !((g_levels >> g_talkLine) & 1) && now - g_lastTalkEdgeUs > 1000000;
+    const bool silent = g_changer.mode() != mbus::Mode::Playing && now - g_lastRadioUs > 10000000;
+    if (g_radioSeen && (wireDead || silent)) {
+      g_radioSeen = false;
+      g_changer.radioGone();
+      Serial.println("Radio gone quiet. Announcing again as soon as its wire is high.");
+    }
 
     // Not heard the radio yet: say "changer here", unless the clocked bus is busy
     // or the wire is not sitting high (then there is nothing to pull down).

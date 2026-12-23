@@ -16,7 +16,8 @@ inline void pinMode(int p,int m){ if(m==OUTPUT&&(p==18||p==19||p==23||p==4||p==1
 #define HIGH 1
 void txPin(int v);
 inline void digitalWrite(int p,int v){ if(p==27)txPin(v); else if(p!=21&&p!=2){puts("BAD WRITE");exit(1);} }
-inline void delayMicroseconds(uint32_t u){NOW+=u;}
+void advance(uint32_t us);  // the test moves time, so other devices can act meanwhile
+inline void delayMicroseconds(uint32_t u){advance(u);}
 inline uint32_t analogReadMilliVolts(uint8_t){return 2105;}
 extern std::string a2dpCalls;
 inline int digitalPinToInterrupt(int p){return p;}

@@ -46,7 +46,9 @@ and right audio. This pinout has all of them:
 | Radio on | Radio | `18A` | Are you there? |
 | At once | ESP32 | `982` | Yes |
 | CD selected | Radio | `111011` | Play |
-| At once | ESP32 | `9B9...`, `9C1...`, `994...` | Disc 1, track 1, playing. The last digit 1 tells the radio to open its audio input |
+| At once | ESP32 | `9B9...`, `9C1...`, `994...` | Disc 1, track 1, playing. The 1 just before the check digit tells the radio to open its audio input |
+| Every second while playing | ESP32 | `994...` | Track and time |
+| Pause, or stop | Radio, then ESP32 | `993...` or `992...`, once | Paused or stopped. After that the ESP32 only answers pings |
 
 ## 2. Pinout: ESP32 to 13-pin
 
@@ -181,13 +183,10 @@ the buck converter at the same time.
 
 ## 5. Install and flash (macOS)
 
-Get the code. Use the first line if you don't have the repo yet, or the second if you do:
+Get the newest code. This works the first time and every time after:
 
 ```bash
-git clone -b best-tree-changer https://github.com/danmoussa/mbus_probe_CM5908.git ~/mbus_probe_CM5908
-```
-
-```bash
+[ -d ~/mbus_probe_CM5908 ] || git clone https://github.com/danmoussa/mbus_probe_CM5908.git ~/mbus_probe_CM5908
 cd ~/mbus_probe_CM5908 && git fetch origin && git checkout best-tree-changer && git pull
 ```
 
@@ -226,8 +225,9 @@ arduino-cli compile --fqbn $FQBN firmware/best_tree_changer && arduino-cli uploa
    nothing to pull down, so no signal can be sent on it. If another pin of the five
    rests high and flickers, that one is the better data wire.
 4. **Connect the bus.** Turn the radio off, connect pin 6 to GND and then pins 1 to 5.
-   Turn it on. The log should show `MBUS TX 9F000061`, then `MBUS RX 18A` and
-   `MBUS TX 982`. That exchange is the radio seeing the changer.
+   Turn it on. The log should show `MBUS TX 9F000061`, then `MBUS RX` lines such as `199`
+   or `18A`, each with an `MBUS TX` answer. `18A` answered by `982` is the radio seeing the
+   changer.
 5. **Press CD and play music.** Save the log, including any message marked
    "not in table".
 
@@ -237,6 +237,7 @@ arduino-cli compile --fqbn $FQBN firmware/best_tree_changer && arduino-cli uploa
 | `MBUS RX ... on pin 4` | M-Bus is on that pin. Move the talk wire there and type `line 4` |
 | No `MBUS TX` lines, or `MBUS TX blocked` | Pin 2 is low, so nothing can be sent. Normal when no radio is connected |
 | Only TX, never RX | The radio is silent on all five wires in M-Bus form |
+| `Radio gone quiet` | The radio was switched off or unplugged. The box announces itself again when the wire is high |
 | Lines with `RISE` and `FALL` | The radio is using a clocked bus instead. The announcement stops by itself; save the log |
 
 If the radio does not power on with the box connected, switch off and disconnect it.
@@ -253,7 +254,7 @@ not in the known list, which makes it the interesting one.
 
 | Command | Does |
 |---|---|
-| `test` | Checks the ear and mouth on pin 2 with no radio connected. Needs a 10k from pin 2 to 5V |
+| `test` | Checks the ear and mouth on pin 2 with no radio connected. Needs 470 Ω from pin 2 to 5V. A larger one, such as 10k, is too weak and lets wrong parts pass |
 | `stats` | Counts per line and whether the radio was heard. Full build adds voltages and phone status |
 | `announce` | Sends the changer signal now |
 | `tx off`, `tx on` | Stops or allows talking |
@@ -270,13 +271,16 @@ the phone. The short build prints `RADIO BUTTON: next` instead.
 |---|---|
 | Pin assignments | Project decision (best tree). Not yet measured on the radio |
 | M-Bus on pin 2 | A deduction: M-Bus uses one data wire, and pin 2 is the data wire here. Not yet heard on this radio |
-| M-Bus messages | From logs of an Alpine 7525R radio and 5952 changer, not the CM5908 |
+| M-Bus messages | From recordings of other Alpine radios, not the CM5908: a 7525R with a real 5960 changer ([picohari](https://github.com/picohari/atmega128_alpine-mbus-emulator)) and a 9294 with an emulated changer ([Hohensohn](http://www.hohensohn.info/mbus/)) |
+| Reply timing | The box answers a ping 9.6 ms after the radio lets go of the wire. picohari's box, which works on a real 7525R, takes 9.75 ms |
 | Announcing before the radio asks | An addition. Real changers in the logs mostly answer |
 | Clocked message bytes | From a different BMW radio (Philips PH7850), [Maakbaas](https://maakbaas.com/logs/from-idea-to-prototype/). Hints only |
 | Bus voltage, clock speed, clock edge | Unknown. Steps 3 and 5 measure them |
 | Resistor values | Calculated for bus pull-ups of 5 to 12 V, from −20 to 70 °C. Not measured |
-| Code logic, both builds | Tested on a computer against a simulated radio |
-| ESP32 build | Not yet compiled for or run on a real board |
+| The `test` command | Calculated for 41 wrong builds. 20 would fail on the radio, and `test` with 470 Ω catches all 20 |
+| Code logic, both builds | Tested on a computer against the recorded messages, on a simulated wire |
+| ESP32 build | Both builds check clean against the real ESP32 headers (core 3.0.7; the same calls exist in 3.3.13). Not yet run on a real board |
 
-Repeating announcements stop as soon as the radio says anything valid. After that the
-ESP32 mostly speaks when spoken to, plus one time update per second while playing.
+Announcements stop as soon as the radio says anything valid. After that the ESP32 speaks
+when spoken to, plus one time update per second while playing. If the wire goes low for a
+second, or the radio is silent for 10 seconds while not playing, it announces itself again.

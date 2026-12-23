@@ -41,16 +41,13 @@ One resistor per spot. Nothing to combine.
 | R4 | 10k | 1 | Brown, black, black, red, brown |
 | R5 | 100 Ω | 1 | Brown, black, black, black, brown |
 | R6 | 470 Ω | 2 | Yellow, purple, black, **black**, brown |
-| Test | 10k | 1 | Brown, black, black, red, brown |
+| Test | 470 Ω | 1 | Same as R6 |
 
 - **47k, 4.7k and 470 Ω look alike.** Check the 4th stripe: red is 47k, brown is 4.7k,
   black is 470 Ω.
 - **10k and 120 Ω have the same stripes in opposite order.** Check your 10k with the
   multimeter.
 - Resistors have no direction. Either way round is fine.
-
-Lost one? These also work: R1 20k to 100k, R2 a half to a third of R1, R3 1k to 10k,
-R4 same as R3 up to 100k, R5 100 to 250 Ω, R6 470 Ω to 4.7k (both the same).
 
 **Transistors do have a direction.** Flat side facing you, legs down: **E, B, C**.
 
@@ -64,6 +61,22 @@ line for GND.
 
 ![Wiring picture in five steps](images/wiring_short.svg)
 
+## Step 0. Check the cable
+
+Your cable may be kinked, with wires touching inside. If a 12 V wire touches another one,
+it can damage the radio. So this comes first.
+
+Cable unplugged at both ends. Multimeter set to beep.
+
+- [ ] One probe on a pin tip, the other on the bare wires until one beeps. Write that
+      **pin number** on tape around the wire. Do this for all 13. The pin numbers are at
+      the bottom of this page
+- [ ] One probe on wire **7**. Touch every other wire and the metal plug shell while you
+      bend the cable. **No beep**
+- [ ] Same with wire **12**, then wire **2**. **No beep**
+
+**Any beep between two wires: stop.** Do not plug that cable into the radio.
+
 ## Step 1. Music
 
 - [ ] Power the DROK the way you did in your cassette deck build
@@ -71,6 +84,8 @@ line for GND.
 
 Hear music? Unplug it all and go on.
 
+- [ ] Find the three AUX wires with the beep. On the AUX plug: **tip = left, middle
+      ring = right, the part next to the cable = ground**
 - [ ] AUX OUT left to R6 (470 Ω), other end to car pin 11 (white)
 - [ ] AUX OUT right to the other R6 (470 Ω), other end to car pin 10 (red)
 - [ ] AUX OUT ground to car pin 8 (braid of the gray 2-wire bundle)
@@ -91,11 +106,20 @@ Hear music? Unplug it all and go on.
 
 ## Step 4. Test it without the radio
 
-This proves your resistors are good before the radio is involved.
+This catches a wrong resistor or a backwards transistor before the radio is involved.
 
-- [ ] Put the spare 10k from the car pin 2 wire to the ESP32's 5V pin (printed VIN on
+- [ ] Put the spare 470 Ω from the car pin 2 wire to the ESP32's 5V pin (printed VIN on
       some boards)
-- [ ] Plug in the USB and load the code:
+- [ ] First time on this computer? Do the "Install the tools once" part in section 5 of
+      [README.md](README.md)
+- [ ] Get the newest code. This works the first time and every time after:
+
+```bash
+[ -d ~/mbus_probe_CM5908 ] || git clone https://github.com/danmoussa/mbus_probe_CM5908.git ~/mbus_probe_CM5908
+cd ~/mbus_probe_CM5908 && git fetch origin && git checkout best-tree-changer && git pull
+```
+
+- [ ] Plug in the USB and load it:
 
 ```bash
 cd ~/mbus_probe_CM5908
@@ -109,13 +133,10 @@ arduino-cli compile --fqbn $FQBN firmware/best_tree_changer && arduino-cli uploa
 
 | It says | Do this |
 |---|---|
-| `TEST PASS` | Take that 10k out again and go on |
-| `the ear ... hears LOW` | Check the 10k to 5V, then the ear |
-| `the ear missed it` | Check the mouth |
-| `stayed low` | The mouth transistor is probably backwards |
-
-First time on this computer? Do the "Install the tools once" part in section 5 of
-[README.md](README.md) first.
+| `TEST PASS` | **Take that 470 Ω out again** and go on |
+| `the ear ... hears LOW` | Check the 470 Ω to 5V, then the ear |
+| `the ear missed it` | The mouth transistor is backwards, or R3, R4 or R5 is a wrong one |
+| `stayed low` | Look for an extra wire or a loose contact on car pin 2 |
 
 ## Step 5. Finish
 
@@ -126,11 +147,14 @@ Pins 7 and 12 carry 12 V. They must not touch anything.
 
 ## First time with the radio
 
-1. Have the radio's anti-theft code written down.
-2. **Measure before you connect.** Cable in the radio, your box not connected, radio on.
-   Multimeter black lead on pin 6, red lead on the bare wire:
+1. Have the radio's anti-theft code written down. Set the bench supply to 12 V with a
+   1 A limit, so a mistake turns the power down instead of burning something. If the radio
+   won't start on its own at 1 A, use 2 A.
+2. **Measure before you connect.** Pull car wires 2, 6, 8, 10 and 11 out of the breadboard
+   and keep their bare ends apart. Radio **off**: plug the cable in. Radio on. Multimeter
+   black lead on wire 6, red lead on:
 
-   | Pin | Should read |
+   | Wire | Should read |
    |---|---|
    | 2 | Above 3 V |
    | 8 | 0 V |
@@ -138,10 +162,11 @@ Pins 7 and 12 carry 12 V. They must not touch anything.
 
    **Anything else: stop.** That wire is not what the map says, and connecting it could
    damage the radio.
-3. Radio off. Connect the box. Then plug in the USB.
+3. Radio off. Put the five wires back. Plug in the USB, then power the DROK.
 4. Radio on. Watch the messages.
-5. `MBUS RX 18A` then `MBUS TX 982` means **the radio found your box.** The small light
-   on the ESP32 also stays on.
+5. Any `MBUS RX` line means the radio is talking to your box. `MBUS RX 18A` then
+   `MBUS TX 982` means **the radio found your box.** The small light on the ESP32 also
+   stays on.
 6. Press CD on the radio. Play a song on your phone, volume low at first.
 
 **Radio won't turn on, something is hot, or you smell burning?** Switch off the bench
