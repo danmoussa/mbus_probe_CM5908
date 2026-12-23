@@ -200,6 +200,8 @@ PORT=$(ls /dev/cu.* | grep -E 'usbserial|SLAB_USBtoUART|usbmodem' | head -n1); e
 | `TOUCHES wire 3` | Those two wires meet somewhere, maybe inside the cable |
 | `stayed low` | Look for an extra wire or a loose contact |
 
+Wires you haven't built yet say `ear hears LOW`. That's normal.
+
 **`5 of 5 PASS`? Take all five 470 Ω out** and go on.
 
 ## Step 5. Voltage eyes (build 3)
@@ -245,7 +247,8 @@ third, middle leg, leave that leg empty.
 
 ## First time with the radio
 
-1. Radio off. Plug the cable into the radio. Plug in the USB.
+1. Radio off. Plug the cable into the radio. Plug in the USB and open the messages with the
+   command from step 4.
 2. Radio on, bench supply at 12 V with a 1 A limit. Watch the messages and the small light
    on the ESP32.
 

@@ -43,9 +43,11 @@ Audio R      Audio L      +12 V sw     CD Mode ON
 | 12 | Switched +12 V | Blue, green | GPIO34 | | Radio off pauses the phone |
 | 13 | CD Mode ON | Blue, yellow | GPIO35 | | Plays and pauses the phone when no bus message does |
 
-Who talks on which bus wire is not a guess: Pioneer's service manual for the changer side
-([CX-916, page 96](https://www.manualslib.com/manual/838285/Pioneer-Cx-916.html?page=96))
-lists reset as an input, request as an output, and clock, data and BRXEN as both.
+Who talks on which bus wire comes from a Pioneer service manual for the changer side of a
+bus with these same five names
+([CX-916, page 96](https://www.manualslib.com/manual/838285/Pioneer-Cx-916.html?page=96)):
+reset is an input, request an output, and clock, data and BRXEN are both. Not yet checked
+on the CM5908.
 
 ## 2. Two languages
 
