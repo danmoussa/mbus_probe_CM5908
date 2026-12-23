@@ -17,6 +17,7 @@ then plays music from your phone.
 |---|---|---|
 | ESP32 WROOM board | 1 | The brain |
 | PCM5102A sound board | 1 | Turns phone data into sound |
+| 13-pin cable: male plug for the radio, bare wires on the other end | 1 | Connects the box to the radio |
 | 2N3904 transistor | 6 | 5 ears and 1 mouth |
 | 1:1 600 Ω audio transformer | 2 | Passes music, blocks buzz |
 | Resistor 220 Ω | 1 | Protects the mouth |
@@ -33,6 +34,9 @@ then plays music from your phone.
 | Bench supply | 1 | Powers the radio, set to 12 V and 1 A |
 | Wired headphones | 1 | Tests the sound |
 
+**Cable colors:** the wire colors in this guide are the BMW cable's. If your cable has
+other colors, go by **pin number**, never by color.
+
 **Resistors have no direction.** Either way round is fine. Check each one with the
 multimeter before you use it.
 
@@ -47,10 +51,24 @@ line for GND.
 
 ## Step 1. Sound board
 
+**First, turn the sound board over.** Find the 4 solder pads, numbered 1 to 4, each
+with an H side and an L side.
+
+| Pad | Must be | Then |
+|---|---|---|
+| 1, 2 and 4 | L, or empty | Go on |
+| 3 is on H | Good | **Leave out the GPIO21 wire** |
+| 3 is empty | Good | Add the GPIO21 wire |
+| Anything else | Stop | Fix the solder first |
+
+Why: a pad on H is already joined to 3.3 V. Adding the GPIO21 wire as well would short it.
+
+On some ESP32 boards, GPIO26 is printed **D26** and 5V is printed **VIN**.
+
 - [ ] GPIO26 to BCK
 - [ ] GPIO25 to LCK
 - [ ] GPIO22 to DIN
-- [ ] GPIO21 to XSMT
+- [ ] GPIO21 to XSMT, **only if pad 3 is empty**
 - [ ] 5V to VIN
 - [ ] GND to GND, SCK, FLT, DEMP and FMT
 
@@ -91,6 +109,9 @@ For each ear:
 - [ ] GPIO35 also to a 10k resistor, other end to GND
 
 ## Step 5. Music out
+
+The two legs that beep together are one side of the transformer. If a side has a
+third, middle leg, leave that leg empty.
 
 - [ ] Sound board LOUT and GND to one side of transformer T1
 - [ ] Other side of T1: one wire through 470 Ω to car pin 11 (white), one to car pin 8

@@ -80,11 +80,13 @@ ESP32 to the PCM5102A DAC board:
 | BCK | GPIO26 |
 | LCK (WS) | GPIO25 |
 | DIN | GPIO22 |
-| XSMT | GPIO21 |
+| XSMT | GPIO21, **only if solder pad 3 on the back is empty** |
 | VIN | 5V |
 | GND, SCK, FLT, DEMP, FMT | GND |
 
-If the board has solder pads for XSMT, its "high" pad must be open so GPIO21 can control it.
+The board has four solder pads on the back. Pads 1, 2 and 4 must be on L or empty. If
+pad 3 (XSMT) is on H, leave the GPIO21 wire out: the code holds GPIO21 low until music
+plays, which would short the board's 3.3 V. The DAC then simply stays un-muted.
 
 ## 3. The circuits
 
@@ -145,6 +147,7 @@ at about 25% volume.
 | Part | Qty | Why it is needed |
 |---|---|---|
 | ESP32 DevKit (WROOM) | 1 | Runs the code. Only the classic ESP32 can receive Bluetooth music; S3, C3 and C6 cannot |
+| 13-pin cable, male plug one end, bare wires the other | 1 | Reaches the radio's changer port. Must pass the short test in section 6 |
 | 2N3904 transistor | 6 | Five listen, one per bus line, isolating the ESP32 from bus voltage. One talks on pin 2 |
 | 20k resistor | 5 | Limits current from the bus into each transistor, and keeps the load on the bus light |
 | 10k resistor | 8 | Six hold a transistor off when nothing drives it; two are divider bottoms |
