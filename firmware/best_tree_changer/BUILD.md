@@ -60,7 +60,17 @@ line for GND.
 **Cable colors** in this guide are the BMW cable's. If yours are different, go by
 **wire number**, never by color.
 
-## The picture
+## The pictures
+
+**1. Everything on the table, from above.** A purple number means: build that step there.
+
+![Every connection, seen from above](images/top_view_all_connections.png)
+
+**2. Purple 1 to 7 on the breadboard, hole by hole.** Copy this one while you build.
+
+![Purple 1 to 7 on the breadboard, seen from above](images/purple_1_to_7_top_view.png)
+
+**3. The same seven steps as a wiring picture,** with the resistors to take out of the kit.
 
 ![Wiring picture in seven steps](images/wiring_picture.svg)
 
@@ -222,7 +232,7 @@ Wires you haven't built yet say `ear hears LOW`. That's normal.
 The two legs that beep together are one side of the transformer. If a side has a
 third, middle leg, leave that leg empty.
 
-- [ ] Sound board LOUT and GND to one side of transformer T1
+- [ ] Sound board LOUT (many boards print it as LROUT) and GND to one side of transformer T1
 - [ ] Other side of T1: one leg through R9 (470 Ω) to car wire 11 (white), one to car wire 8
 - [ ] Sound board ROUT and GND to one side of transformer T2
 - [ ] Other side of T2: one leg through R9 (470 Ω) to car wire 10 (red), one to car wire 8
