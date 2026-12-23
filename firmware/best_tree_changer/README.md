@@ -1,9 +1,18 @@
 # ESP32 to 13-pin changer port ("best tree")
 
-An ESP32 that tells the radio "I am a CD changer" and plays phone audio over
-Bluetooth into the changer audio pins.
+An ESP32 that tells the radio "I am a CD changer", with phone audio over Bluetooth
+into the changer audio pins.
 
 **Building it for the first time? Use [BUILD.md](BUILD.md).**
+
+| Build | Who plays the music | Transistors and resistors | Radio's next / previous | Guide |
+|---|---|---|---|---|
+| **Short (default)** | A DROK Bluetooth board | 2 and 7, wide value ranges | Shown in the log only | [BUILD.md](BUILD.md) |
+| Full | The ESP32 and a PCM5102A board | 6 and 24 | Control the phone | [BUILD_FULL.md](BUILD_FULL.md) |
+
+`SHORT_BUILD` at the top of `best_tree_changer.ino` picks one: `1` short, `0` full.
+**The rest of this page describes the full build.** The short build is the same talk and
+listen circuit on pin 2 only.
 
 > **Bench rule:** tie bench supply (−) to battery (−). Negatives only. Never tie the
 > two (+) terminals together.
@@ -185,6 +194,11 @@ Install the tools once:
 brew install arduino-cli
 arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli core install esp32:esp32@3.3.13 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+```
+
+Only for the full build, add the Bluetooth library:
+
+```bash
 ARDUINO_LIBRARY_ENABLE_UNSAFE_INSTALL=true arduino-cli lib install --git-url https://github.com/pschatzmann/ESP32-A2DP.git
 ```
 
@@ -236,15 +250,16 @@ not in the known list, which makes it the interesting one.
 
 | Command | Does |
 |---|---|
-| `stats` | Counts per line, whether the radio was heard, voltages, phone status |
+| `test` | Checks the ear and mouth on pin 2 with no radio connected. Needs a 10k from pin 2 to 5V |
+| `stats` | Counts per line and whether the radio was heard. Full build adds voltages and phone status |
 | `announce` | Sends the changer signal now |
 | `tx off`, `tx on` | Stops or allows talking |
 | `line 4` | Moves the M-Bus conversation to pin 4 (move the talk wire too) |
 | `gap 300` | Ends a message after 300 µs of quiet clock (default 1000) |
 | `lines off` | Hides BRXEN, BRST and BSRQ changes |
 
-If a radio button is recognised, the code already sends next, previous, play or
-pause to the phone.
+If a radio button is recognised, the full build sends next, previous, play or pause to
+the phone. The short build prints `RADIO BUTTON: next` instead.
 
 ## 8. What is known and what is not
 
@@ -256,7 +271,8 @@ pause to the phone.
 | Announcing before the radio asks | An addition. Real changers in the logs mostly answer |
 | Clocked message bytes | From a different BMW radio (Philips PH7850), [Maakbaas](https://maakbaas.com/logs/from-idea-to-prototype/). Hints only |
 | Bus voltage, clock speed, clock edge | Unknown. Steps 3 and 5 measure them |
-| Code logic | Tested on a computer against a simulated radio |
+| Resistor ranges in BUILD.md | Calculated for bus pull-ups of 5 to 12 V, not measured |
+| Code logic, both builds | Tested on a computer against a simulated radio |
 | ESP32 build | Not yet compiled for or run on a real board |
 
 Repeating announcements stop as soon as the radio says anything valid. After that the

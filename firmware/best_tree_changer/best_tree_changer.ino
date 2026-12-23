@@ -1,6 +1,11 @@
-// best_tree_changer - Bluetooth audio plus an "I am a CD changer" signal for the
-// 13-pin changer port.
-// Board: classic ESP32 DevKit (WROOM). S3/C3/C6 boards cannot do Bluetooth music.
+// best_tree_changer - an "I am a CD changer" signal for the 13-pin changer port.
+// Board: classic ESP32 DevKit (WROOM).
+//
+// Two builds, chosen by SHORT_BUILD below:
+//   1  short: a DROK Bluetooth board plays the music, the ESP32 only talks to the
+//      radio on pin 2. No extra library. Wiring: BUILD.md
+//   0  full: the ESP32 receives Bluetooth itself, plays it through a PCM5102A and
+//      listens on all five bus wires. Wiring: BUILD_FULL.md
 //
 // Alpine M-Bus uses one data wire, which this puts on pin 2 (BDATA):
 //   - until the radio speaks, announce ourselves every 2 s (9F000061, then 982)
@@ -8,6 +13,7 @@
 // The ESP32 only ever pulls pin 2 low through a transistor, never high.
 // Pins 1, 3, 4 and 5 are listen only. Wiring and reasons are in README.md.
 //
+// Full build wiring. The short build uses only pin 2, pin 6 and the audio pins.
 //   Best tree pin   Wire                  Signal          ESP32
 //   1               5-wire green          Clock (BSCK)    GPIO18  via transistor
 //   2               5-wire yellow         BDATA           GPIO19  via transistor (listen)
@@ -22,16 +28,22 @@
 //
 // Each transistor stage inverts, so this code reads GPIO LOW as bus HIGH.
 //
-// Serial, 115200 baud. Commands: tx on|off, announce, line <1-5>,
+// Serial, 115200 baud. Commands: test, tx on|off, announce, line <1-5>,
 //                       gap <us>, lines on|off, stats, help
 //
 // Clocked message names come from https://maakbaas.com/logs/from-idea-to-prototype/
 // (a different BMW radio, Philips PH7850). They are hints until a capture from
 // this radio confirms them. M-Bus replies are from Alpine 7525R and 5952 logs.
 
+#ifndef SHORT_BUILD
+#define SHORT_BUILD 1
+#endif
+
 #include <Arduino.h>
+#if !SHORT_BUILD
 #include "BluetoothA2DPSink.h"
 #include "ESP_I2S.h"
+#endif
 #include "esp_timer.h"
 #include "mbus_core.h"
 #include "soc/gpio_reg.h"
@@ -42,11 +54,13 @@ const char* const BUS_NAMES[5] = {"CLOCK", "BDATA", "BRXEN", "BRST", "BSRQ"};
 enum : uint8_t { B_CLK = 1, B_DATA = 2, B_RXEN = 4, B_RST = 8, B_SRQ = 16 };
 
 constexpr int PIN_BUS_TX = 27;                        // HIGH = pull the bus wire low
+constexpr int PIN_LED = 2;                            // short: radio heard. full: phone connected
+#if !SHORT_BUILD
 constexpr int PIN_SW12 = 34, PIN_CDMODE = 35;         // 0-15 V through 47k/10k
 constexpr int PIN_I2S_BCK = 26, PIN_I2S_WS = 25, PIN_I2S_DIN = 22;
 constexpr int PIN_DAC_XSMT = 21;                      // LOW = DAC muted
-constexpr int PIN_LED = 2;                            // solid = phone connected
 const char* const BT_NAME = "E30 Changer";
+#endif
 
 constexpr size_t MAX_BYTES = 32;
 
@@ -89,10 +103,6 @@ static uint32_t g_messages = 0, g_edges[5] = {0};
 static char g_line[32];
 static size_t g_lineLen = 0;
 
-static I2SClass g_i2s;
-static BluetoothA2DPSink g_a2dp(g_i2s);
-static volatile bool g_connected = false;
-static volatile bool g_streaming = false;
 static int g_lastAction = -1;
 
 static mbus::Changer g_changer;
@@ -103,22 +113,61 @@ static int g_talkLine = 1;              // index into BUS_PINS: 1 = pin 2, BDATA
 static bool g_txOn = true, g_radioSeen = false;
 static uint32_t g_txCount = 0, g_txBlocked = 0;
 
+// ---- Phone side ----
+namespace phone {
+#if SHORT_BUILD
+// The DROK board has the phone and the ESP32 cannot reach it, so radio buttons are
+// only logged. "playing" is always true: once the radio picks CD, we report playing.
+static void begin() {}
+static bool ready() { return true; }
+static bool playing() { return true; }
+static void play() { Serial.println("RADIO BUTTON: play"); }
+static void pause() { Serial.println("RADIO BUTTON: pause or stop"); }
+static void next() { Serial.println("RADIO BUTTON: next"); }
+static void previous() { Serial.println("RADIO BUTTON: previous"); }
+#else
+static I2SClass i2s;
+static BluetoothA2DPSink a2dp(i2s);
+static volatile bool linked = false;
+static volatile bool streaming = false;
+
 static void onConnection(esp_a2d_connection_state_t state, void*) {
-  g_connected = state == ESP_A2D_CONNECTION_STATE_CONNECTED;
-  if (!g_connected) {
-    g_streaming = false;
+  linked = state == ESP_A2D_CONNECTION_STATE_CONNECTED;
+  if (!linked) {
+    streaming = false;
     digitalWrite(PIN_DAC_XSMT, LOW);
   }
 }
 
 static void onAudioState(esp_a2d_audio_state_t state, void*) {
-  g_streaming = state == ESP_A2D_AUDIO_STATE_STARTED;
-  digitalWrite(PIN_DAC_XSMT, g_streaming ? HIGH : LOW);
+  streaming = state == ESP_A2D_AUDIO_STATE_STARTED;
+  digitalWrite(PIN_DAC_XSMT, streaming ? HIGH : LOW);
 }
 
 static void onSampleRate(uint16_t rate) {  // phones use 44.1 or 48 kHz
-  g_i2s.configureTX(rate, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO);
+  i2s.configureTX(rate, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO);
 }
+
+static void begin() {
+  pinMode(PIN_DAC_XSMT, OUTPUT);
+  digitalWrite(PIN_DAC_XSMT, LOW);
+  i2s.setPins(PIN_I2S_BCK, PIN_I2S_WS, PIN_I2S_DIN);
+  if (!i2s.begin(I2S_MODE_STD, 44100, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO))
+    Serial.println("ERROR: audio output did not start");
+  a2dp.set_on_connection_state_changed(onConnection);
+  a2dp.set_on_audio_state_changed(onAudioState);
+  a2dp.set_sample_rate_callback(onSampleRate);
+  a2dp.set_auto_reconnect(true);
+  a2dp.start(BT_NAME);
+}
+static bool ready() { return linked; }
+static bool playing() { return streaming; }
+static void play() { a2dp.play(); }
+static void pause() { a2dp.pause(); }
+static void next() { a2dp.next(); }
+static void previous() { a2dp.previous(); }
+#endif
+}  // namespace phone
 
 static inline uint8_t IRAM_ATTR readLevels() {
   const uint32_t in = ~REG_READ(GPIO_IN_REG);  // one read; ~ undoes the transistor inversion
@@ -158,12 +207,12 @@ static const char* describe(const uint8_t* b, size_t n) {
 static void applyRadioAction(const uint8_t* b, size_t n) {
   if (n != 3 || b[0] != 0x06 || b[1] > 1 || b[2] == g_lastAction) return;
   g_lastAction = b[2];
-  if (!g_connected) return;
+  if (!phone::ready()) return;
   switch (b[2]) {
-    case 0x26: g_a2dp.next(); break;
-    case 0x27: g_a2dp.previous(); break;
-    case 0x06: g_a2dp.play(); break;
-    case 0x16: g_a2dp.pause(); break;
+    case 0x26: phone::next(); break;
+    case 0x27: phone::previous(); break;
+    case 0x06: phone::play(); break;
+    case 0x16: phone::pause(); break;
   }
 }
 
@@ -203,6 +252,8 @@ static void busBit(bool one) {
   delayMicroseconds(3000 - low);
 }
 
+static bool talkWireHigh() { return (readLevels() >> g_talkLine) & 1; }
+
 // Sends one packet once the wire has been high for 6 ms. Gives up after 300 ms.
 static bool sendPacket(const mbus::Packet& p) {
   char hex[40];
@@ -214,7 +265,7 @@ static bool sendPacket(const mbus::Packet& p) {
   const uint32_t start = micros();
   uint32_t highSince = start;
   while (micros() - highSince < 6000) {
-    if (!((readLevels() >> g_talkLine) & 1)) highSince = micros();
+    if (!talkWireHigh()) highSince = micros();
     if (micros() - start > 300000) {
       ++g_txBlocked;
       Serial.printf("MBUS TX blocked: pin %d is held low, %s not sent\n", g_talkLine + 1, hex);
@@ -233,15 +284,43 @@ static void announce() {
   if (sendPacket(mbus::Packet::withChecksum("9F00006"))) sendPacket(mbus::pingReply());
 }
 
+// Bench check of the ear and mouth, radio unplugged, 10k from the talk wire to 5V.
+// Proves substitute resistor values work before anything touches the radio.
+static void selfTest() {
+  const int pin = g_talkLine + 1;
+  if (!talkWireHigh()) {
+    Serial.printf("TEST: the ear on pin %d hears LOW. Put a 10k from that wire to 5V and try again.\n"
+                  "      Still LOW? Check the ear: transistor legs E B C, and its two resistors.\n", pin);
+    return;
+  }
+  int deaf = 0, stuck = 0;
+  for (int i = 0; i < 20; ++i) {
+    digitalWrite(PIN_BUS_TX, HIGH);
+    delayMicroseconds(600);  // the shortest pulse M-Bus uses
+    if (talkWireHigh()) ++deaf;
+    digitalWrite(PIN_BUS_TX, LOW);
+    delayMicroseconds(1200);
+    if (!talkWireHigh()) ++stuck;
+  }
+  if (deaf)
+    Serial.printf("TEST FAIL: the mouth pulled pin %d low and the ear missed it %d of 20 times.\n"
+                  "      Check the mouth: transistor legs, GPIO27 wire, resistor to pin %d.\n", pin, deaf, pin);
+  else if (stuck)
+    Serial.printf("TEST FAIL: pin %d stayed low after the mouth let go, %d of 20 times.\n"
+                  "      Check the mouth transistor is not backwards.\n", pin, stuck);
+  else
+    Serial.println("TEST PASS: the mouth talks and the ear hears it.");
+}
+
 static void runOutput(const mbus::Output& out) {
   for (size_t i = 0; i < out.replyCount; ++i) sendPacket(out.replies[i]);
-  if (!g_connected) return;
+  if (!phone::ready()) return;
   switch (out.event) {
-    case mbus::Event::Play: g_a2dp.play(); break;
+    case mbus::Event::Play: phone::play(); break;
     case mbus::Event::Pause:
-    case mbus::Event::Stop: g_a2dp.pause(); break;
-    case mbus::Event::Next: g_a2dp.next(); break;
-    case mbus::Event::Prev: g_a2dp.previous(); break;
+    case mbus::Event::Stop: phone::pause(); break;
+    case mbus::Event::Next: phone::next(); break;
+    case mbus::Event::Prev: phone::previous(); break;
     default: break;
   }
 }
@@ -314,9 +393,11 @@ static void printStats() {
   Serial.printf("  M-Bus on pin %d: tx %s, sent=%lu blocked=%lu, radio %s\n", g_talkLine + 1,
                 g_txOn ? "on" : "off", (unsigned long)g_txCount, (unsigned long)g_txBlocked,
                 g_radioSeen ? "HEARD" : "not heard yet");
+#if !SHORT_BUILD
   Serial.printf("  pin 12 = %.1f V   pin 13 = %.1f V   phone %s\n",
                 analogReadMilliVolts(PIN_SW12) * 5.7f / 1000, analogReadMilliVolts(PIN_CDMODE) * 5.7f / 1000,
-                g_connected ? "connected" : "not connected");
+                phone::ready() ? "connected" : "not connected");
+#endif
 }
 
 static void runCommand(const char* c) {
@@ -333,37 +414,32 @@ static void runCommand(const char* c) {
     Serial.printf("tx %s\n", g_txOn ? "on" : "off");
   } else if (!strcmp(c, "announce")) {
     announce();
+  } else if (!strcmp(c, "test")) {
+    selfTest();
   } else if (!strcmp(c, "lines on") || !strcmp(c, "lines off")) {
     g_showLines = !strcmp(c, "lines on");
     Serial.printf("lines %s\n", g_showLines ? "on" : "off");
   } else if (!strcmp(c, "stats")) {
     printStats();
   } else if (*c) {
-    Serial.println("commands: tx on | tx off | announce | line <1-5> | gap <us> | lines on | lines off | stats");
+    Serial.println("commands: test | tx on | tx off | announce | line <1-5> | gap <us> | lines on | lines off | stats");
   }
 }
 
 void setup() {
   pinMode(PIN_BUS_TX, OUTPUT);
   digitalWrite(PIN_BUS_TX, LOW);  // released
-  pinMode(PIN_DAC_XSMT, OUTPUT);
-  digitalWrite(PIN_DAC_XSMT, LOW);
   pinMode(PIN_LED, OUTPUT);
   Serial.begin(115200);
+  phone::begin();
 
-  g_i2s.setPins(PIN_I2S_BCK, PIN_I2S_WS, PIN_I2S_DIN);
-  if (!g_i2s.begin(I2S_MODE_STD, 44100, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO))
-    Serial.println("ERROR: audio output did not start");
-  g_a2dp.set_on_connection_state_changed(onConnection);
-  g_a2dp.set_on_audio_state_changed(onAudioState);
-  g_a2dp.set_sample_rate_callback(onSampleRate);
-  g_a2dp.set_auto_reconnect(true);
-  g_a2dp.start(BT_NAME);
-
-  for (int p : BUS_PINS) pinMode(p, INPUT);
+  // The built-in pull-up keeps unused ear pins quiet, and does the job of the ear's
+  // 4.7k resistor if that one is left out.
+  for (int p : BUS_PINS) pinMode(p, INPUT_PULLUP);
   g_levels = readLevels();
   for (int p : BUS_PINS) attachInterrupt(digitalPinToInterrupt(p), onEdge, CHANGE);
-  Serial.println("\nbest_tree_changer: Bluetooth on, changer signal on pin 2");
+  Serial.println(SHORT_BUILD ? "\nbest_tree_changer, short build: DROK plays the music, changer signal on pin 2"
+                             : "\nbest_tree_changer, full build: Bluetooth on, changer signal on pin 2");
   printStats();
 }
 
@@ -393,13 +469,13 @@ void loop() {
     static uint64_t lastTick = 0;
     if (now - lastTick >= 1000000) {
       lastTick = now;
-      g_changer.setPlaying(g_streaming);
+      g_changer.setPlaying(phone::playing());
       mbus::Output out;
       g_changer.tick1s(out);
       runOutput(out);
     }
   }
-  digitalWrite(PIN_LED, g_connected ? HIGH : LOW);
+  digitalWrite(PIN_LED, (SHORT_BUILD ? g_radioSeen : phone::ready()) ? HIGH : LOW);
 
   static uint32_t seenDropped = 0;
   if (g_dropped != seenDropped) {

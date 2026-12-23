@@ -7,10 +7,11 @@
 #define IRAM_ATTR
 #define INPUT 1
 #define OUTPUT 2
+#define INPUT_PULLUP 5
 #define CHANGE 3
 extern uint32_t NOW, GPIOREG; extern std::string OUT;
 inline uint32_t micros(){return NOW;}
-inline void pinMode(int p,int m){ if(m!=INPUT&&(p==18||p==19||p==23||p==4||p==13)){puts("BUS PIN DRIVEN");exit(1);} }
+inline void pinMode(int p,int m){ if(m==OUTPUT&&(p==18||p==19||p==23||p==4||p==13)){puts("BUS PIN DRIVEN");exit(1);} }
 #define LOW 0
 #define HIGH 1
 void txPin(int v);
