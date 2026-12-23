@@ -192,7 +192,7 @@ Build, flash and watch the log:
 
 ```bash
 cd ~/mbus_probe_CM5908
-PORT=$(ls /dev/cu.usbserial-* /dev/cu.wchusbserial* /dev/cu.SLAB_USBtoUART /dev/cu.usbmodem* 2>/dev/null | head -n1); echo "Using $PORT"
+PORT=$(ls /dev/cu.* | grep -E 'usbserial|SLAB_USBtoUART|usbmodem' | head -n1); echo "Using $PORT"
 FQBN=esp32:esp32:esp32:PartitionScheme=huge_app
 arduino-cli compile --fqbn $FQBN firmware/best_tree_changer && arduino-cli upload -p "$PORT" --fqbn $FQBN firmware/best_tree_changer && arduino-cli monitor -p "$PORT" -c baudrate=115200
 ```
