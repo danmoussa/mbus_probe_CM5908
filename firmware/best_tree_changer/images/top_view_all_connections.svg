@@ -1,0 +1,418 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 1680" width="2100" height="1680">
+<defs><filter id="s" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="5" dy="8" stdDeviation="7" flood-color="#000" flood-opacity="0.28"/></filter></defs>
+<rect x="0" y="0" width="2100" height="1680" rx="0" fill="#f6f2ea" stroke="none" stroke-width="0" />
+<text x="40" y="62" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="46" font-weight="700" fill="#1f2430" text-anchor="start">Looking down at the table: every connection</text>
+<text x="40" y="100" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="25" font-weight="400" fill="#4b5260" text-anchor="start">Follow one wire at a time, left to right. A purple number means: build that step from your wiring picture here.</text>
+<rect x="424" y="124" width="566" height="626" rx="18" fill="#e3f3e6" stroke="none" stroke-width="0" />
+<text x="446" y="158" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#23713c" text-anchor="start">TALK WITH THE RADIO</text>
+<rect x="424" y="762" width="566" height="58" rx="18" fill="#e4e4e4" stroke="none" stroke-width="0" />
+<rect x="424" y="832" width="566" height="212" rx="18" fill="#fde6e3" stroke="none" stroke-width="0" />
+<text x="446" y="864" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#a32a2a" text-anchor="start">12 V CHECK</text>
+<rect x="424" y="1056" width="566" height="58" rx="18" fill="#e9ecf0" stroke="none" stroke-width="0" />
+<rect x="424" y="1142" width="1636" height="282" rx="18" fill="#ece4fa" stroke="none" stroke-width="0" />
+<text x="446" y="1176" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#5a37a8" text-anchor="start">MUSIC</text>
+<path d="M330,640 L395,640" fill="none" stroke="#3a3f47" stroke-width="34" stroke-linejoin="round" />
+<path d="M330,640 L395,640" fill="none" stroke="#34383f" stroke-width="30" stroke-linejoin="round" />
+<path d="M395,205 L395,1385" fill="none" stroke="#3a3f47" stroke-width="30" stroke-linejoin="round" />
+<path d="M395,205 L395,1385" fill="none" stroke="#34383f" stroke-width="26" stroke-linejoin="round" />
+<g filter="url(#s)">
+<rect x="36" y="470" width="306" height="340" rx="46" fill="#4a4f58" stroke="none" stroke-width="0" />
+<rect x="56" y="490" width="266" height="300" rx="34" fill="#d7dbe0" stroke="none" stroke-width="0" />
+</g>
+<circle cx="189" cy="537" r="25" fill="#2fa35a" stroke="#3a3f47" stroke-width="3"/>
+<text x="189" y="545" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<circle cx="99" cy="607" r="25" fill="#f4c400" stroke="#3a3f47" stroke-width="3"/>
+<text x="99" y="615" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="middle">2</text>
+<circle cx="159" cy="607" r="25" fill="#8a5a2c" stroke="#3a3f47" stroke-width="3"/>
+<text x="159" y="615" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<circle cx="219" cy="607" r="25" fill="#ffffff" stroke="#3a3f47" stroke-width="3"/>
+<text x="219" y="615" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="middle">4</text>
+<circle cx="279" cy="607" r="25" fill="#a3a9b1" stroke="#3a3f47" stroke-width="3"/>
+<text x="279" y="615" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="middle">5</text>
+<circle cx="99" cy="677" r="25" fill="#23262c" stroke="#3a3f47" stroke-width="3"/>
+<text x="99" y="685" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<circle cx="159" cy="677" r="25" fill="#e23b3b" stroke="#3a3f47" stroke-width="3"/>
+<text x="159" y="685" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<circle cx="219" cy="677" r="25" fill="#8257d8" stroke="#3a3f47" stroke-width="3"/>
+<text x="219" y="685" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<circle cx="279" cy="677" r="25" fill="#c9ced6" stroke="#3a3f47" stroke-width="3"/>
+<text x="279" y="685" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="middle">9</text>
+<circle cx="99" cy="747" r="25" fill="#e23b3b" stroke="#3a3f47" stroke-width="3"/>
+<text x="99" y="755" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<circle cx="159" cy="747" r="25" fill="#ffffff" stroke="#3a3f47" stroke-width="3"/>
+<text x="159" y="755" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="middle">11</text>
+<circle cx="219" cy="747" r="25" fill="#2fa35a" stroke="#3a3f47" stroke-width="3"/>
+<text x="219" y="755" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+<circle cx="279" cy="747" r="25" fill="#f4c400" stroke="#3a3f47" stroke-width="3"/>
+<text x="279" y="755" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="middle">13</text>
+<text x="189" y="418" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#1f2430" text-anchor="middle">13-PIN PLUG</text>
+<text x="189" y="448" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="400" fill="#4b5260" text-anchor="middle">goes into the radio</text>
+<text x="189" y="846" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="400" fill="#4b5260" text-anchor="middle">Pin tips facing you,</text>
+<text x="189" y="872" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="400" fill="#4b5260" text-anchor="middle">single pin on top.</text>
+<text x="189" y="908" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#1f2430" text-anchor="middle">Pin number = wire number</text>
+<path d="M660,236 L722,236" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,236 L722,236" fill="none" stroke="#2fa35a" stroke-width="8" stroke-linejoin="round" />
+<path d="M1024,211 L722,211 L722,261 L1024,261" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1024,211 L722,211 L722,261 L1024,261" fill="none" stroke="#2fa35a" stroke-width="8" stroke-linejoin="round" />
+<circle cx="722" cy="236" r="9" fill="#23262c" stroke="none" stroke-width="0"/>
+<path d="M395,236 L450,236" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,236 L450,236" fill="none" stroke="#2fa35a" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="210" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="236" r="20" fill="#2fa35a" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="244" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="498" y="235" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">Clock</text>
+<text x="498" y="254" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">green, 5-wire bundle</text>
+<circle cx="800" cy="211" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="220" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="830" y="196" width="56.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="858.25" y="218" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">ear</text>
+<circle cx="800" cy="261" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="270" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="830" y="246" width="79.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="869.75" y="268" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">mouth</text>
+<path d="M660,348 L722,348" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,348 L722,348" fill="none" stroke="#f4c400" stroke-width="8" stroke-linejoin="round" />
+<path d="M1024,323 L722,323 L722,373 L1024,373" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1024,323 L722,323 L722,373 L1024,373" fill="none" stroke="#f4c400" stroke-width="8" stroke-linejoin="round" />
+<circle cx="722" cy="348" r="9" fill="#23262c" stroke="none" stroke-width="0"/>
+<path d="M395,348 L450,348" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,348 L450,348" fill="none" stroke="#f4c400" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="322" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="348" r="20" fill="#f4c400" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="356" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#1f2430" text-anchor="middle">2</text>
+<text x="498" y="347" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">BDATA</text>
+<text x="498" y="366" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">yellow, 5-wire bundle</text>
+<circle cx="800" cy="323" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="332" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="830" y="308" width="56.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="858.25" y="330" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">ear</text>
+<circle cx="800" cy="373" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="382" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="830" y="358" width="79.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="869.75" y="380" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">mouth</text>
+<path d="M660,460 L722,460" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,460 L722,460" fill="none" stroke="#8a5a2c" stroke-width="8" stroke-linejoin="round" />
+<path d="M1024,435 L722,435 L722,485 L1024,485" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1024,435 L722,435 L722,485 L1024,485" fill="none" stroke="#8a5a2c" stroke-width="8" stroke-linejoin="round" />
+<circle cx="722" cy="460" r="9" fill="#23262c" stroke="none" stroke-width="0"/>
+<path d="M395,460 L450,460" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,460 L450,460" fill="none" stroke="#8a5a2c" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="434" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="460" r="20" fill="#8a5a2c" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="468" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="498" y="459" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">BRXEN</text>
+<text x="498" y="478" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">brown, 5-wire bundle</text>
+<circle cx="800" cy="435" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="444" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="830" y="420" width="56.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="858.25" y="442" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">ear</text>
+<circle cx="800" cy="485" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="494" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="830" y="470" width="79.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="869.75" y="492" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">mouth</text>
+<path d="M660,572 L722,572" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,572 L722,572" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+<path d="M1024,547 L722,547 L722,597 L1024,597" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1024,547 L722,547 L722,597 L1024,597" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+<circle cx="722" cy="572" r="9" fill="#23262c" stroke="none" stroke-width="0"/>
+<path d="M395,572 L450,572" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,572 L450,572" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="546" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="572" r="20" fill="#ffffff" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="580" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#1f2430" text-anchor="middle">4</text>
+<text x="498" y="571" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">BRST</text>
+<text x="498" y="590" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">white, 5-wire bundle</text>
+<circle cx="800" cy="547" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="556" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="830" y="532" width="56.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="858.25" y="554" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">ear</text>
+<circle cx="800" cy="597" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="606" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="830" y="582" width="79.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="869.75" y="604" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">mouth</text>
+<path d="M660,684 L722,684" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,684 L722,684" fill="none" stroke="#a3a9b1" stroke-width="8" stroke-linejoin="round" />
+<path d="M1024,659 L722,659 L722,709 L1024,709" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1024,659 L722,659 L722,709 L1024,709" fill="none" stroke="#a3a9b1" stroke-width="8" stroke-linejoin="round" />
+<circle cx="722" cy="684" r="9" fill="#23262c" stroke="none" stroke-width="0"/>
+<path d="M395,684 L450,684" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,684 L450,684" fill="none" stroke="#a3a9b1" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="658" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="684" r="20" fill="#a3a9b1" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="692" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#1f2430" text-anchor="middle">5</text>
+<text x="498" y="683" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">BSRQ</text>
+<text x="498" y="702" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">gray, 5-wire bundle</text>
+<circle cx="800" cy="659" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="668" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="830" y="644" width="56.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="858.25" y="666" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">ear</text>
+<circle cx="800" cy="709" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="718" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="830" y="694" width="79.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="869.75" y="716" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">mouth</text>
+<path d="M660,791 L1024,791" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,791 L1024,791" fill="none" stroke="#23262c" stroke-width="8" stroke-linejoin="round" />
+<path d="M395,791 L450,791" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,791 L450,791" fill="none" stroke="#23262c" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="765" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="791" r="20" fill="#23262c" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="799" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="498" y="790" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">Data ground</text>
+<text x="498" y="809" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">braid, 5-wire bundle</text>
+<circle cx="800" cy="791" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="800" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<path d="M660,898 L1024,898" fill="none" stroke="#3a3f47" stroke-width="15" stroke-linejoin="round" />
+<path d="M660,898 L1024,898" fill="none" stroke="#e23b3b" stroke-width="11" stroke-linejoin="round" />
+<path d="M395,898 L450,898" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,898 L450,898" fill="none" stroke="#e23b3b" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="872" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="898" r="20" fill="#e23b3b" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="906" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="498" y="897" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">Constant 12 V</text>
+<text x="498" y="916" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">thick red</text>
+<circle cx="800" cy="898" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="907" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="830" y="883" width="56.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="858.25" y="905" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">eye</text>
+<path d="M660,956 L1024,956" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,956 L1024,956" fill="none" stroke="#2fa35a" stroke-width="8" stroke-linejoin="round" />
+<path d="M395,956 L450,956" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,956 L450,956" fill="none" stroke="#2fa35a" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="930" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="956" r="20" fill="#2fa35a" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="964" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+<text x="498" y="955" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">Switched 12 V</text>
+<text x="498" y="974" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">green, blue bundle</text>
+<circle cx="800" cy="956" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="965" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="830" y="941" width="56.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="858.25" y="963" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">eye</text>
+<path d="M660,1014 L1024,1014" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,1014 L1024,1014" fill="none" stroke="#f4c400" stroke-width="8" stroke-linejoin="round" />
+<path d="M395,1014 L450,1014" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,1014 L450,1014" fill="none" stroke="#f4c400" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="988" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="1014" r="20" fill="#f4c400" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="1022" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#1f2430" text-anchor="middle">13</text>
+<text x="498" y="1013" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">CD Mode ON</text>
+<text x="498" y="1032" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">yellow, blue bundle</text>
+<circle cx="800" cy="1014" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="1023" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="830" y="999" width="56.5" height="30" rx="15" fill="#fff" stroke="#5b3fd6" stroke-width="2" />
+<text x="858.25" y="1021" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#5b3fd6" text-anchor="middle">eye</text>
+<path d="M660,1085 L880,1085" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,1085 L880,1085" fill="none" stroke="#c9ced6" stroke-width="8" stroke-linejoin="round" />
+<path d="M395,1085 L450,1085" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,1085 L450,1085" fill="none" stroke="#c9ced6" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="1059" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="1085" r="20" fill="#c9ced6" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="1093" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#1f2430" text-anchor="middle">9</text>
+<text x="498" y="1084" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">Shield</text>
+<text x="498" y="1103" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">braid, blue bundle</text>
+<circle cx="800" cy="1085" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="800" y="1094" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<rect x="872" y="1064" width="106" height="42" rx="8" fill="#fff" stroke="#8b929c" stroke-width="2.5" />
+<text x="925" y="1091" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="400" fill="#1f2430" text-anchor="middle">empty row</text>
+<path d="M660,1212 L1080,1212" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,1212 L1080,1212" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+<path d="M660,1294 L722,1294" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,1294 L722,1294" fill="none" stroke="#8257d8" stroke-width="8" stroke-linejoin="round" />
+<path d="M1080,1266 L722,1266 L722,1322 L1080,1322" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1080,1266 L722,1266 L722,1322 L1080,1322" fill="none" stroke="#8257d8" stroke-width="8" stroke-linejoin="round" />
+<circle cx="722" cy="1294" r="9" fill="#23262c" stroke="none" stroke-width="0"/>
+<path d="M660,1378 L1080,1378" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M660,1378 L1080,1378" fill="none" stroke="#e23b3b" stroke-width="8" stroke-linejoin="round" />
+<path d="M395,1212 L450,1212" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,1212 L450,1212" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="1186" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="1212" r="20" fill="#ffffff" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="1220" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#1f2430" text-anchor="middle">11</text>
+<text x="498" y="1211" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">Audio left</text>
+<text x="498" y="1230" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">white, gray 2-wire</text>
+<path d="M395,1294 L450,1294" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,1294 L450,1294" fill="none" stroke="#8257d8" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="1268" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="1294" r="20" fill="#8257d8" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="1302" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<text x="498" y="1293" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">Audio ground</text>
+<text x="498" y="1312" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">braid, gray 2-wire</text>
+<path d="M395,1378 L450,1378" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M395,1378 L450,1378" fill="none" stroke="#e23b3b" stroke-width="8" stroke-linejoin="round" />
+<rect x="440" y="1352" width="236" height="52" rx="26" fill="#fff" stroke="#3a3f47" stroke-width="2.5" />
+<circle cx="467" cy="1378" r="20" fill="#e23b3b" stroke="#3a3f47" stroke-width="2.5"/>
+<text x="467" y="1386" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<text x="498" y="1377" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#1f2430" text-anchor="start">Audio right</text>
+<text x="498" y="1396" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#5b6270" text-anchor="start">red, gray 2-wire</text>
+<path d="M1780,890 L1780,1212 L1380,1212" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1780,890 L1780,1212 L1380,1212" fill="none" stroke="#2f8f4a" stroke-width="8" stroke-linejoin="round" />
+<path d="M1870,890 L1870,1322 L1380,1322" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1870,890 L1870,1322 L1380,1322" fill="none" stroke="#23262c" stroke-width="8" stroke-linejoin="round" />
+<path d="M1870,1266 L1380,1266" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1870,1266 L1380,1266" fill="none" stroke="#23262c" stroke-width="8" stroke-linejoin="round" />
+<circle cx="1870" cy="1266" r="9" fill="#23262c" stroke="#fff" stroke-width="2"/>
+<path d="M1960,890 L1960,1378 L1380,1378" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1960,890 L1960,1378 L1380,1378" fill="none" stroke="#2f8f4a" stroke-width="8" stroke-linejoin="round" />
+<g filter="url(#s)">
+<rect x="1074" y="1188" width="312" height="102" rx="10" fill="#cfd6e2" stroke="#59616f" stroke-width="3" />
+</g>
+<circle cx="1124" cy="1239" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1124" y="1248" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="1166" y="1235" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="25" font-weight="700" fill="#1f2430" text-anchor="start">T1 transformer</text>
+<text x="1166" y="1263" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="400" fill="#4b5260" text-anchor="start">left side</text>
+<g filter="url(#s)">
+<rect x="1074" y="1298" width="312" height="102" rx="10" fill="#cfd6e2" stroke="#59616f" stroke-width="3" />
+</g>
+<circle cx="1124" cy="1349" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1124" y="1358" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="1166" y="1345" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="25" font-weight="700" fill="#1f2430" text-anchor="start">T2 transformer</text>
+<text x="1166" y="1373" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="400" fill="#4b5260" text-anchor="start">right side</text>
+<path d="M1436,462 L1734,462" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1436,462 L1734,462" fill="none" stroke="#2a6fe0" stroke-width="8" stroke-linejoin="round" />
+<circle cx="1585" cy="462" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1585" y="471" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<path d="M1436,527 L1734,527" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1436,527 L1734,527" fill="none" stroke="#2f8f4a" stroke-width="8" stroke-linejoin="round" />
+<circle cx="1585" cy="527" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1585" y="536" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<path d="M1436,592 L1734,592" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1436,592 L1734,592" fill="none" stroke="#e0a100" stroke-width="8" stroke-linejoin="round" />
+<circle cx="1585" cy="592" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1585" y="601" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<path d="M1436,657 L1734,657" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" stroke-dasharray="20 12"/>
+<path d="M1436,657 L1734,657" fill="none" stroke="#e8711c" stroke-width="8" stroke-linejoin="round" stroke-dasharray="20 12"/>
+<circle cx="1585" cy="657" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1585" y="666" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<path d="M1436,734 L1734,734" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1436,734 L1734,734" fill="none" stroke="#e23b3b" stroke-width="8" stroke-linejoin="round" />
+<circle cx="1585" cy="734" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1585" y="743" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<path d="M1436,799 L1734,799" fill="none" stroke="#3a3f47" stroke-width="12" stroke-linejoin="round" />
+<path d="M1436,799 L1734,799" fill="none" stroke="#23262c" stroke-width="8" stroke-linejoin="round" />
+<circle cx="1585" cy="799" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1585" y="808" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="1585" y="702" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="700" fill="#b4500b" text-anchor="middle">only if pad 3 is empty</text>
+<g filter="url(#s)">
+<rect x="1010" y="130" width="440" height="920" rx="20" fill="#20252d" stroke="none" stroke-width="0" />
+</g>
+<rect x="1238" y="146" width="192" height="252" rx="8" fill="#12151a" stroke="none" stroke-width="0" />
+<path d="M1254,186 V160 H1276 V186 H1298 V160 H1320 V186 H1342 V160 H1364 V186 H1386 V160 H1412" fill="none" stroke="#d9b64a" stroke-width="6"/>
+<rect x="1250" y="204" width="168" height="182" rx="6" fill="#c3c8cf" stroke="#8d949e" stroke-width="3" />
+<text x="1334" y="282" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="34" font-weight="700" fill="#20252d" text-anchor="middle">ESP32</text>
+<text x="1334" y="318" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="26" font-weight="700" fill="#20252d" text-anchor="middle">WROOM</text>
+<circle cx="1027" cy="211" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="219" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO18</text>
+<text x="1133.35" y="218" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">right</text>
+<circle cx="1027" cy="261" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="269" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO32</text>
+<text x="1133.35" y="268" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">left</text>
+<circle cx="1027" cy="323" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="331" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO19</text>
+<text x="1133.35" y="330" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">right</text>
+<circle cx="1027" cy="373" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="381" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO27</text>
+<text x="1133.35" y="380" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">left</text>
+<circle cx="1027" cy="435" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="443" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO23</text>
+<text x="1133.35" y="442" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">right</text>
+<circle cx="1027" cy="485" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="493" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO33</text>
+<text x="1133.35" y="492" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">left</text>
+<circle cx="1027" cy="547" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="555" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO4</text>
+<text x="1120.125" y="554" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">right</text>
+<circle cx="1027" cy="597" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="605" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO16 (RX2)</text>
+<text x="1212.7" y="604" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">right</text>
+<circle cx="1027" cy="659" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="667" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO13</text>
+<text x="1133.35" y="666" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">left</text>
+<circle cx="1027" cy="709" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="717" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO17 (TX2)</text>
+<text x="1212.7" y="716" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">right</text>
+<circle cx="1027" cy="791" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="799" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GND</text>
+<circle cx="1027" cy="898" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="906" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO36 (VP)</text>
+<text x="1199.475" y="905" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">left</text>
+<circle cx="1027" cy="956" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="964" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO34</text>
+<text x="1133.35" y="963" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">left</text>
+<circle cx="1027" cy="1014" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1046" y="1022" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="start">GPIO35</text>
+<text x="1133.35" y="1021" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="start">left</text>
+<circle cx="1433" cy="462" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1414" y="470" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="end">GPIO26</text>
+<text x="1326.65" y="469" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="end">left</text>
+<circle cx="1433" cy="527" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1414" y="535" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="end">GPIO25</text>
+<text x="1326.65" y="534" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="end">left</text>
+<circle cx="1433" cy="592" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1414" y="600" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="end">GPIO22</text>
+<text x="1326.65" y="599" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="end">right</text>
+<circle cx="1433" cy="657" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1414" y="665" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="end">GPIO21</text>
+<text x="1326.65" y="664" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="400" fill="#a9bbcf" text-anchor="end">right</text>
+<circle cx="1433" cy="734" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1414" y="742" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="end">5V or VIN</text>
+<circle cx="1433" cy="799" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1414" y="807" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="end">GND</text>
+<rect x="1284" y="1010" width="100" height="66" rx="8" fill="#c3c8cf" stroke="#8d949e" stroke-width="3" />
+<text x="1334" y="1050" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="22" font-weight="700" fill="#20252d" text-anchor="middle">USB</text>
+<text x="1398" y="1080" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="400" fill="#4b5260" text-anchor="start">to the computer (power)</text>
+<g filter="url(#s)">
+<rect x="1720" y="392" width="330" height="510" rx="18" fill="#17633a" stroke="none" stroke-width="0" />
+</g>
+<rect x="1950" y="360" width="64" height="86" rx="8" fill="#2b2f36" stroke="#9aa1ab" stroke-width="3" />
+<text x="1982" y="346" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="400" fill="#4b5260" text-anchor="middle">headphones (test)</text>
+<text x="1744" y="428" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start">SOUND BOARD</text>
+<circle cx="1737" cy="462" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1758" y="470" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">BCK</text>
+<circle cx="1737" cy="527" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1758" y="535" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">LCK</text>
+<circle cx="1737" cy="592" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1758" y="600" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">DIN</text>
+<circle cx="1737" cy="657" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1758" y="665" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">XSMT</text>
+<circle cx="1737" cy="734" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1758" y="742" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">VIN</text>
+<circle cx="1737" cy="799" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1758" y="807" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">GND</text>
+<text x="1816" y="806" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="700" fill="#d6f0df" text-anchor="start">+ SCK, FLT, DEMP, FMT</text>
+<text x="2030" y="562" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="30" font-weight="700" fill="#cfeedb" text-anchor="end">PCM5102A</text>
+<circle cx="1780" cy="886" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1780" y="866" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">LOUT</text>
+<circle cx="1870" cy="886" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1870" y="866" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+<circle cx="1960" cy="886" r="9" fill="#e6c25a" stroke="#fff" stroke-width="2"/>
+<text x="1960" y="866" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">ROUT</text>
+<rect x="40" y="1448" width="2020" height="196" rx="18" fill="#fff" stroke="#d8d2c4" stroke-width="2" />
+<text x="66" y="1486" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="25" font-weight="700" fill="#1f2430" text-anchor="start">What the purple numbers mean</text>
+<circle cx="90" cy="1534" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="90" y="1543" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="126" y="1530" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="start">Straight wire</text>
+<text x="126" y="1555" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="400" fill="#4b5260" text-anchor="start">sound board</text>
+<circle cx="424" cy="1534" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="424" y="1543" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="460" y="1530" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="start">Ear</text>
+<text x="460" y="1555" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="400" fill="#4b5260" text-anchor="start">2N3904, R1, R2, R3</text>
+<circle cx="758" cy="1534" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="758" y="1543" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="794" y="1530" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="start">Mouth</text>
+<text x="794" y="1555" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="400" fill="#4b5260" text-anchor="start">2N3904, R4, R5, R6</text>
+<circle cx="1092" cy="1534" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1092" y="1543" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1128" y="1530" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="start">Voltage eye</text>
+<text x="1128" y="1555" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="400" fill="#4b5260" text-anchor="start">R7, R8</text>
+<circle cx="1426" cy="1534" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1426" y="1543" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="1462" y="1530" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="start">Transformer</text>
+<text x="1462" y="1555" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="400" fill="#4b5260" text-anchor="start">T1 or T2, and R9</text>
+<circle cx="1760" cy="1534" r="23" fill="#5b3fd6" stroke="#fff" stroke-width="5"/>
+<text x="1760" y="1543" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="1796" y="1530" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" font-weight="700" fill="#1f2430" text-anchor="start">Straight wire</text>
+<text x="1796" y="1555" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="400" fill="#4b5260" text-anchor="start">ground and shield</text>
+<text x="66" y="1598" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="400" fill="#1f2430" text-anchor="start">Ears also plug into 3V3 and GND. Mouths and eyes also plug into GND.</text>
+<text x="66" y="1627" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="400" fill="#1f2430" text-anchor="start">Step 4 is only the test, so it is not drawn.</text>
+<text x="1000" y="1598" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="700" fill="#c22f2f" text-anchor="start">Wire 8 must never touch GND. Wires 7, 12 and 13: tape R7 right onto the car wire.</text>
+<text x="1000" y="1627" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="20" font-weight="400" fill="#1f2430" text-anchor="start">On your ESP32, go by the printed name. left / right = which side it is on, with the USB at the bottom.</text>
+</svg>
